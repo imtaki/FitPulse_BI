@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible defect
+title: "[Bug]: "
+labels: ["type: bug", "status: triage"]
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and environment
+      description: Include safe, reproducible steps and relevant versions.
+    validations:
+      required: true

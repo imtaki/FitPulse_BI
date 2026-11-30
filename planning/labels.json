@@ -1,0 +1,8 @@
+[
+  {"name": "type: feature", "color": "1d76db", "description": "New product capability"},
+  {"name": "type: bug", "color": "d73a4a", "description": "Defect or unexpected behavior"},
+  {"name": "type: data", "color": "5319e7", "description": "Data model, pipeline, or quality work"},
+  {"name": "type: infrastructure", "color": "0052cc", "description": "Build, deployment, or local environment work"},
+  {"name": "status: triage", "color": "fbca04", "description": "Needs review and prioritization"},
+  {"name": "status: planned", "color": "c5def5", "description": "Accepted and scheduled"}
+]
