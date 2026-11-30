@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a scoped FitPulse BI capability
+title: "[Feature]: "
+labels: ["type: feature", "status: triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User need
+      description: What user or reporting problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes that can be verified.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and evidence
+      description: Link related issues, data sources, and acceptance evidence.
+    validations:
+      required: false

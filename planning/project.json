@@ -1,0 +1,6 @@
+{
+  "name": "FitPulse BI delivery",
+  "description": "Track implementation of the FitPulse business intelligence system.",
+  "status_options": ["Backlog", "Ready", "In progress", "In review", "Done"],
+  "issue_manifest": "issues/manifest.json"
+}

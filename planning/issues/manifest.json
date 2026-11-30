@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "repository": "imtaki/FitPulse_BI",
+  "issues": [
+    {
+      "id": "FP-001",
+      "title": "Establish local service orchestration",
+      "body": "bodies/FP-001.md",
+      "labels": ["type: infrastructure", "status: planned"],
+      "milestone": "Foundation",
+      "depends_on": []
+    },
+    {
+      "id": "FP-002",
+      "title": "Create the analytical SQL model and test harness",
+      "body": "bodies/FP-002.md",
+      "labels": ["type: data", "status: planned"],
+      "milestone": "Foundation",
+      "depends_on": ["FP-001"]
+    },
+    {
+      "id": "FP-003",
+      "title": "Provision the BI and operational configuration",
+      "body": "bodies/FP-003.md",
+      "labels": ["type: feature", "status: planned"],
+      "milestone": "Foundation",
+      "depends_on": ["FP-001", "FP-002"]
+    }
+  ]
+}
