@@ -1,6 +1,4 @@
 Manifest valid: /Users/taki1337/Documents/GitHub/FitPulse_BI/planning/issues/manifest.json
-BLOCKED: FP-002 waits for FP-001.
-BLOCKED: FP-003 waits for FP-001.
 BLOCKED: FP-004 waits for FP-003.
 BLOCKED: FP-010 waits for FP-004.
 BLOCKED: FP-011 waits for FP-010.
@@ -94,4 +92,4 @@ BLOCKED: FP-071 waits for FP-070.
 BLOCKED: FP-072 waits for FP-071.
 BLOCKED: FP-073 waits for FP-072.
 BLOCKED: FP-074 waits for FP-073.
-Audit summary: 47 open, 0 closed, 0 error(s).
+Audit summary: 46 open, 1 closed, 0 error(s).

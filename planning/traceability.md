@@ -4,8 +4,8 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 
 | Követelményterület | Elsődleges issue-k | Implementációs vagy bizonyítéki hely | Állapot |
 | --- | --- | --- | --- |
-| Repóalap, jóváhagyott specifikáció, titok- és adatkizárás | FP-001 | `README.md`, `CONTRIBUTING.md`, `.gitignore`, `docs/specification.md`, `docs/evidence/FP-001.md` | Helyileg implementálva, PR/bizonyíték alatt |
-| 47 issue, címkék, mérföldkövek, projekt és életciklus | FP-002 | `planning/`, `scripts/github/`, `docs/github-governance.md`, `docs/evidence/FP-002.md` | Helyileg implementálva, GH-hitelesítés szükséges |
+| Repóalap, jóváhagyott specifikáció, titok- és adatkizárás | FP-001 | `README.md`, `CONTRIBUTING.md`, `.gitignore`, `docs/specification.md`, `docs/evidence/FP-001.md` | Lezárt #2; PR #49; zöld CI |
+| 47 issue, címkék, mérföldkövek, projekt és életciklus | FP-002 | `planning/`, `scripts/github/`, `docs/github-governance.md`, `docs/evidence/FP-002.md` | Issue-k szinkronizálva és hozzárendelve; projekttábla-jogosultság szükséges |
 | Architektúra, forrásszerződések, metrikák és analitikai korlátok | FP-003 | `docs/architecture.md`, részletes `planning/traceability.md` | Tervezett |
 | Rögzített és macOS-on ellenőrzött PDI/Java/Weka toolchain | FP-004 | Verziós ADR és tisztított smoke-naplók | Tervezett |
 | PostgreSQL, MongoDB és Grafana Compose-alap | FP-010 | `compose.yaml`, perzisztencia- és healthcheck-bizonyíték | Tervezett |

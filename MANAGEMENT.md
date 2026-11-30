@@ -5,10 +5,10 @@
 | Mező | Aktuális érték |
 | --- | --- |
 | Aktuális mérföldkő | M0 Foundation |
-| Aktív issue | FP-002 – GitHub governance és issue-automatizálás helyi implementációja |
-| Utolsó lezárt issue | Nincs hivatalosan lezárt issue |
-| Utolsó ismert jó kiindulás | A `main` ág implementáció előtti állapota |
-| Következő függőség szerinti issue | FP-003, miután FP-002 PR-rel és bizonyítékkal lezárult |
+| Aktív issue | FP-002 – projekttábla-szinkronizáció és lezárás |
+| Utolsó lezárt issue | FP-001 (#2), PR #49, `docs/evidence/FP-001.md` |
+| Utolsó ismert jó kiindulás | `47c32d0` – PR #49 összes ellenőrzése zöld |
+| Következő függőség szerinti issue | FP-002 befejezése, ezután FP-003 |
 
 ### Készült ebben a munkafázisban
 
@@ -19,14 +19,14 @@
 
 ### Blokkolók
 
-- A 47 issue létrejött (#2–#48), mind `imtaki` felhasználóhoz van rendelve, és az issue-audit 0 hibát ad. A projekttábla frissítéséhez a tokenből még hiányzik a `project`/`read:project` jogosultság.
-- PR és távoli CI-futtatás még nem kapcsolódik a munkafázishoz, ezért FP-001 és FP-002 nincs hivatalosan lezárva.
+- A projekttábla frissítéséhez a tokenből még hiányzik a `project`/`read:project` jogosultság; emiatt FP-002 teljes elfogadási bizonyítéka még nem áll rendelkezésre.
+- FP-002 nincs hivatalosan lezárva. A PR #49 és a zöld távoli CI rendelkezésre áll, FP-001 már lezárt.
 
 ### Pontos következő lépések
 
 1. `gh auth refresh -h github.com -s project` végrehajtása a projekttáblázathoz szükséges jogosultsághoz.
 2. `./scripts/github/bootstrap_github.sh --apply` ismételt futtatása a projekttábla létrehozásához és az idempotencia igazolásához.
-3. FP-001/FP-002 bizonyítékok csatolása PR-hez, majd az issue-k kontrollált lezárása.
+3. FP-002 bizonyítékának kiegészítése a projekt URL-lel, majd az issue kontrollált lezárása PR #49-gyel.
 4. FP-003 megnyitása: architektúra-, forrás-, metrika- és részletes nyomon követhetőségi szerződések.
 5. FP-004 során a macOS CPU-architektúrán ténylegesen ellenőrizni és rögzíteni a PostgreSQL, MongoDB, Grafana, Java, PDI és Weka verziókat.
 
@@ -85,12 +85,12 @@ A `fitpulse` indító, ETL-, teszt- és demóparancsok az FP-014/FP-043 issue-kb
 <!-- fitpulse:management:start -->
 ## Issue-állapot
 
-Frissítve (UTC): `2026-11-30 21:16:49`  
+Frissítve (UTC): `2026-11-30 21:20:33`
 Repó: `imtaki/FitPulse_BI`
 
 | Kulcs | GitHub | Állapot | Mérföldkő | Prioritás |
 | --- | --- | --- | --- | --- |
-| FP-001 | [#2](https://github.com/imtaki/FitPulse_BI/issues/2) | Nyitott | M0 Foundation | P0 |
+| FP-001 | [#2](https://github.com/imtaki/FitPulse_BI/issues/2) | Lezárt | M0 Foundation | P0 |
 | FP-002 | [#3](https://github.com/imtaki/FitPulse_BI/issues/3) | Nyitott | M0 Foundation | P0 |
 | FP-003 | [#4](https://github.com/imtaki/FitPulse_BI/issues/4) | Nyitott | M0 Foundation | P0 |
 | FP-004 | [#5](https://github.com/imtaki/FitPulse_BI/issues/5) | Nyitott | M0 Foundation | P0 |

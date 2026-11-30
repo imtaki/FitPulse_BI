@@ -12,7 +12,7 @@ fp_fetch_issues "$repository" "$workdir/issues.json"
 
 {
   printf '## Issue-állapot\n\n'
-  printf 'Frissítve (UTC): `%s`  \n' "$(date -u '+%Y-%m-%d %H:%M:%S')"
+  printf 'Frissítve (UTC): `%s`\n' "$(date -u '+%Y-%m-%d %H:%M:%S')"
   printf 'Repó: `%s`\n\n' "$repository"
   printf '| Kulcs | GitHub | Állapot | Mérföldkő | Prioritás |\n'
   printf '| --- | --- | --- | --- | --- |\n'
