@@ -1,0 +1,90 @@
+DRY RUN: no GitHub changes will be made. Re-run with --apply to execute.
+Manifest valid: /Users/taki1337/Documents/GitHub/FitPulse_BI/planning/issues/manifest.json
+DRY RUN: no GitHub changes will be made. Re-run with --apply to execute.
+[dry-run] Would create or update label type: feature (1d76db) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label type: bug (d73a4a) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label type: data (5319e7) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label type: infrastructure (0052cc) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label type: chore (6a737d) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label type: test (0e8a16) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label type: docs (0075ca) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: github (24292f) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: release (5319e7) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: infra (0052cc) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: pdi (006b75) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: weka (bf3989) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: dwh (1d76db) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: quality (0e8a16) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: postgres (336791) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: mongodb (00684a) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: ingestion (8250df) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: grafana (f46800) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label area: docs (0075ca) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label priority: P0 (b60205) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label priority: P1 (d93f0b) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label priority: P2 (fbca04) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label status: triage (fbca04) in imtaki/FitPulse_BI.
+[dry-run] Would create or update label status: planned (c5def5) in imtaki/FitPulse_BI.
+DRY RUN: no GitHub changes will be made. Re-run with --apply to execute.
+[dry-run] Would find or create milestone M0 Foundation in imtaki/FitPulse_BI.
+[dry-run] Would find or create milestone M1 Platform in imtaki/FitPulse_BI.
+[dry-run] Would find or create milestone M2 Sources in imtaki/FitPulse_BI.
+[dry-run] Would find or create milestone M3 DWH in imtaki/FitPulse_BI.
+[dry-run] Would find or create milestone M4 Operations in imtaki/FitPulse_BI.
+[dry-run] Would find or create milestone M5 ML in imtaki/FitPulse_BI.
+[dry-run] Would find or create milestone M6 BI in imtaki/FitPulse_BI.
+[dry-run] Would find or create milestone M7 Release in imtaki/FitPulse_BI.
+DRY RUN: no GitHub changes will be made. Re-run with --apply to execute.
+Manifest valid: /Users/taki1337/Documents/GitHub/FitPulse_BI/planning/issues/manifest.json
+[dry-run] Would synchronize FP-001 | FP-001 - Establish the repository and specification baseline | M0 Foundation | dependencies: none
+[dry-run] Would synchronize FP-002 | FP-002 - Implement GitHub governance and issue automation | M0 Foundation | dependencies: FP-001
+[dry-run] Would synchronize FP-003 | FP-003 - Define architecture, source contracts, metrics, and traceability | M0 Foundation | dependencies: FP-001
+[dry-run] Would synchronize FP-004 | FP-004 - Verify and pin the local toolchain | M0 Foundation | dependencies: FP-003
+[dry-run] Would synchronize FP-010 | FP-010 - Create the Docker Compose service baseline | M1 Platform | dependencies: FP-004
+[dry-run] Would synchronize FP-011 | FP-011 - Build PostgreSQL schemas, roles, migrations, and metadata | M1 Platform | dependencies: FP-010
+[dry-run] Would synchronize FP-012 | FP-012 - Configure MongoDB raw API storage | M1 Platform | dependencies: FP-010
+[dry-run] Would synchronize FP-013 | FP-013 - Containerize and configure Pentaho Kitchen/Pan | M1 Platform | dependencies: FP-010
+[dry-run] Would synchronize FP-014 | FP-014 - Add environment validation and operational wrappers | M1 Platform | dependencies: FP-010 FP-013
+[dry-run] Would synchronize FP-020 | FP-020 - Acquire sources, document licenses, and create fixtures | M2 Sources | dependencies: FP-003
+[dry-run] Would synchronize FP-021 | FP-021 - Implement J01 Gym CSV stage ingestion | M2 Sources | dependencies: FP-011 FP-013 FP-020
+[dry-run] Would synchronize FP-022 | FP-022 - Implement J02 incremental two-period Fitbit ingestion | M2 Sources | dependencies: FP-011 FP-013 FP-020
+[dry-run] Would synchronize FP-023 | FP-023 - Implement J03 exercise catalog stage ingestion | M2 Sources | dependencies: FP-011 FP-013 FP-020
+[dry-run] Would synchronize FP-024 | FP-024 - Implement J04 parameterized food API ingestion to MongoDB | M2 Sources | dependencies: FP-012 FP-013 FP-020
+[dry-run] Would synchronize FP-025 | FP-025 - Implement J06 Gym cleaning and standardization | M2 Sources | dependencies: FP-021
+[dry-run] Would synchronize FP-026 | FP-026 - Implement J07 Fitbit cleaning and overlap resolution | M2 Sources | dependencies: FP-022
+[dry-run] Would synchronize FP-027 | FP-027 - Implement J08 exercise catalog normalization | M2 Sources | dependencies: FP-023
+[dry-run] Would synchronize FP-028 | FP-028 - Implement J05 MongoDB-to-raw nutrition flattening | M2 Sources | dependencies: FP-011 FP-024
+[dry-run] Would synchronize FP-030 | FP-030 - Implement date and conformed demographic dimensions | M3 DWH | dependencies: FP-025 FP-026
+[dry-run] Would synchronize FP-031 | FP-031 - Implement SCD Type 2 user profiles | M3 DWH | dependencies: FP-026 FP-030
+[dry-run] Would synchronize FP-032 | FP-032 - Implement workout, exercise, food, and model dimensions | M3 DWH | dependencies: FP-027 FP-028 FP-030
+[dry-run] Would synchronize FP-033 | FP-033 - Implement the workout fact | M3 DWH | dependencies: FP-025 FP-030 FP-032
+[dry-run] Would synchronize FP-034 | FP-034 - Implement Fitbit activity, sleep, heart-rate, and weight facts | M3 DWH | dependencies: FP-026 FP-031
+[dry-run] Would synchronize FP-035 | FP-035 - Implement nutrition snapshots and analytical profile views | M3 DWH | dependencies: FP-028 FP-032 FP-034
+[dry-run] Would synchronize FP-036 | FP-036 - Create reporting views, indexes, and read-only access | M3 DWH | dependencies: FP-033 FP-034 FP-035
+[dry-run] Would synchronize FP-040 | FP-040 - Implement the J90 master orchestration job | M4 Operations | dependencies: FP-028 FP-033 FP-034 FP-035
+[dry-run] Would synchronize FP-041 | FP-041 - Implement J12 data-quality tests and batch publication | M4 Operations | dependencies: FP-040
+[dry-run] Would synchronize FP-042 | FP-042 - Prove reconciliation, lineage, and idempotency | M4 Operations | dependencies: FP-036 FP-041
+[dry-run] Would synchronize FP-043 | FP-043 - Add cron scheduling and the one-command demo | M4 Operations | dependencies: FP-014 FP-042
+[dry-run] Would synchronize FP-050 | FP-050 - Prepare leakage-safe Weka datasets and splits | M5 ML | dependencies: FP-033 FP-034 FP-042
+[dry-run] Would synchronize FP-051 | FP-051 - Build and evaluate calorie regression | M5 ML | dependencies: FP-050
+[dry-run] Would synchronize FP-052 | FP-052 - Build and evaluate fitness-level classification | M5 ML | dependencies: FP-050
+[dry-run] Would synchronize FP-053 | FP-053 - Implement workout and pulse anomaly detection | M5 ML | dependencies: FP-050
+[dry-run] Would synchronize FP-054 | FP-054 - Implement J11 model and anomaly reload | M5 ML | dependencies: FP-040 FP-051 FP-052 FP-053
+[dry-run] Would synchronize FP-060 | FP-060 - Provision Grafana and establish common dashboard UX | M6 BI | dependencies: FP-010 FP-014 FP-036
+[dry-run] Would synchronize FP-061 | FP-061 - Build the executive KPI dashboard | M6 BI | dependencies: FP-036 FP-060
+[dry-run] Would synchronize FP-062 | FP-062 - Build the workout performance report | M6 BI | dependencies: FP-033 FP-060
+[dry-run] Would synchronize FP-063 | FP-063 - Build the activity and sleep report | M6 BI | dependencies: FP-034 FP-060
+[dry-run] Would synchronize FP-064 | FP-064 - Build the body-composition and SCD2 report | M6 BI | dependencies: FP-031 FP-034 FP-060
+[dry-run] Would synchronize FP-065 | FP-065 - Build the nutrition and activity profile report | M6 BI | dependencies: FP-035 FP-060
+[dry-run] Would synchronize FP-066 | FP-066 - Build the model results and anomaly report | M6 BI | dependencies: FP-054 FP-060
+[dry-run] Would synchronize FP-067 | FP-067 - Build ETL monitoring and quality drill-down | M6 BI | dependencies: FP-042 FP-060
+[dry-run] Would synchronize FP-070 | FP-070 - Automate end-to-end tests and GitHub Actions | M7 Release | dependencies: FP-043 FP-054 FP-061 FP-062 FP-063 FP-064 FP-065 FP-066 FP-067
+[dry-run] Would synchronize FP-071 | FP-071 - Harden reproducibility, security, recovery, and performance | M7 Release | dependencies: FP-070
+[dry-run] Would synchronize FP-072 | FP-072 - Produce the five-page submission documentation | M7 Release | dependencies: FP-071
+[dry-run] Would synchronize FP-073 | FP-073 - Script and rehearse the live demonstration | M7 Release | dependencies: FP-072
+[dry-run] Would synchronize FP-074 | FP-074 - Perform the final specification and traceability audit | M7 Release | dependencies: FP-073
+[dry-run] A second pass would replace stable dependency keys with real issue links.
+DRY RUN: no GitHub changes will be made. Re-run with --apply to execute.
+[dry-run] Would find or create Projects V2 project FitPulse BI delivery for imtaki/FitPulse_BI.
+[dry-run] Would ensure Status options and add each manifest issue exactly once with status Backlog.
+Dry run complete. Authenticate with gh auth login before using --apply.

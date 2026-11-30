@@ -1,5 +1,51 @@
+# Local environment and credentials
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secrets*
+.kaggle/
+
+# Restricted/raw source data and generated fixtures
+data/raw/
+data/downloads/
+data/generated/
+data/full/
+*.kaggle.json
+
+# Python validation/test state
 __pycache__/
 *.py[cod]
-data/generated/
+.pytest_cache/
+.venv/
+
+# Pentaho/Java local state and generated output
+.kettle/
+.pentaho/
+*.log
+*.out
+*.class
+*.jar
+pdi/runtime/
+pdi/downloads/
+
+# Weka/generated model artifacts
+ml/models/
+ml/output/
+*.model
+*.arff.tmp
+
+# Runtime, evidence scratch, and build artifacts
+logs/
+tmp/
+build/
+dist/
 docs/final/*.pdf
+
+# OS and editor state
+.DS_Store
+.idea/
+.vscode/
+*.swp

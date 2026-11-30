@@ -30,7 +30,17 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v4
+      - name: Detect the SQL smoke harness
+        id: sql
+        run: |
+          if compgen -G "sql/migrations/*.sql" >/dev/null && [[ -f sql/tests/smoke.sql ]]; then
+            echo "available=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "available=false" >>"$GITHUB_OUTPUT"
+            echo "::notice::SQL migrations and smoke.sql are not implemented yet; skipping the PostgreSQL harness."
+          fi
       - name: Apply migrations and run SQL checks
+        if: steps.sql.outputs.available == 'true'
         env:
           PGPASSWORD: fitpulse_ci
         run: |
