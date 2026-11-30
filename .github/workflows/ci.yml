@@ -15,7 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate repository metadata and shell scripts
-        run: |
-          python scripts/validate.py
-          bash -n fitpulse scripts/*.sh
+      - name: Validate repository metadata
+        run: python3 scripts/validate.py
+      - name: Run manifest validation tests
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Validate shell script syntax
+        run: find scripts -name '*.sh' -type f -print0 | xargs -0 -n1 bash -n

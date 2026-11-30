@@ -1,30 +1,1244 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "imtaki/FitPulse_BI",
   "issues": [
     {
       "id": "FP-001",
-      "title": "Establish local service orchestration",
+      "title": "FP-001 - Establish the repository and specification baseline",
       "body": "bodies/FP-001.md",
-      "labels": ["type: infrastructure", "status: planned"],
-      "milestone": "Foundation",
-      "depends_on": []
+      "category": "chore",
+      "labels": [
+        "type: chore",
+        "area: github",
+        "area: release",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M0 Foundation",
+      "priority": "P0",
+      "depends_on": [],
+      "acceptance_summary": [
+        "A fresh reader can identify the project goal, planned architecture, prerequisites, and specification source.",
+        "A test secret/raw-data filename is ignored and no real credentials are present.",
+        "CONTRIBUTING.md directs developers to MANAGEMENT.md, the issue manifest, and the no-Python-in-ETL constraint.",
+        "The repository layout supports all later milestones without unrelated application scaffolding."
+      ],
+      "evidence_requirements": "Attach a repository-tree excerpt, ignore-rule test, and specification checksum. MANAGEMENT.md must name FP-002 as the next issue."
     },
     {
       "id": "FP-002",
-      "title": "Create the analytical SQL model and test harness",
+      "title": "FP-002 - Implement GitHub governance and issue automation",
       "body": "bodies/FP-002.md",
-      "labels": ["type: data", "status: planned"],
-      "milestone": "Foundation",
-      "depends_on": ["FP-001"]
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: github",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M0 Foundation",
+      "priority": "P0",
+      "depends_on": [
+        "FP-001"
+      ],
+      "acceptance_summary": [
+        "Manifest validation detects duplicates, missing bodies, unknown dependencies, and cycles.",
+        "Two consecutive apply runs create no duplicate labels, milestones, issues, project items, or fields.",
+        "Renaming an issue title does not cause a duplicate because identity uses the hidden marker.",
+        "next_issue.sh returns only open work with closed dependencies; audit detects missing/duplicate markers.",
+        "All 47 planned issues are visible and categorized on the public project board."
+      ],
+      "evidence_requirements": "Attach dry-run output, repeated-run audit, project URL, and a sample complete_issue dry run. No feature issue starts before this workflow is operational."
     },
     {
       "id": "FP-003",
-      "title": "Provision the BI and operational configuration",
+      "title": "FP-003 - Define architecture, source contracts, metrics, and traceability",
       "body": "bodies/FP-003.md",
-      "labels": ["type: feature", "status: planned"],
-      "milestone": "Foundation",
-      "depends_on": ["FP-001", "FP-002"]
+      "category": "docs",
+      "labels": [
+        "type: docs",
+        "area: dwh",
+        "area: quality",
+        "area: release",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M0 Foundation",
+      "priority": "P0",
+      "depends_on": [
+        "FP-001"
+      ],
+      "acceptance_summary": [
+        "Every source has a defined grain and no unsupported person-level cross-source join remains.",
+        "Every explicit specification requirement maps to at least one issue and closure artifact.",
+        "All unknown/default dimensional behavior and core business rules are written before ETL coding.",
+        "Open instructor questions are listed without silently changing the approved scope."
+      ],
+      "evidence_requirements": "Publish architecture.md and traceability.md. Record unresolved source/API decisions and proceed to the runtime smoke test."
+    },
+    {
+      "id": "FP-004",
+      "title": "FP-004 - Verify and pin the local toolchain",
+      "body": "bodies/FP-004.md",
+      "category": "test",
+      "labels": [
+        "type: test",
+        "area: infra",
+        "area: pdi",
+        "area: weka",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M0 Foundation",
+      "priority": "P0",
+      "depends_on": [
+        "FP-003"
+      ],
+      "acceptance_summary": [
+        "A trivial transformation and trivial Weka evaluation complete successfully in the selected environment.",
+        "No prerequisite depends on an undocumented local installation.",
+        "Versions and distribution hashes are recorded, and large binaries are not committed.",
+        "Any platform limitation has a tested workaround and operations note."
+      ],
+      "evidence_requirements": "Attach sanitized version output and smoke logs. Only after this issue should the Compose baseline be finalized."
+    },
+    {
+      "id": "FP-010",
+      "title": "FP-010 - Create the Docker Compose service baseline",
+      "body": "bodies/FP-010.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: infra",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M1 Platform",
+      "priority": "P0",
+      "depends_on": [
+        "FP-004"
+      ],
+      "acceptance_summary": [
+        "All baseline services become healthy without manual container ordering.",
+        "Data survives ordinary stop/start and down without volume deletion.",
+        "No service is exposed beyond localhost by default.",
+        "Fresh-clone startup requires only documented prerequisites and environment values."
+      ],
+      "evidence_requirements": "Attach compose config validation, health output, and persistence smoke test. Schema-specific issues build on this baseline."
+    },
+    {
+      "id": "FP-011",
+      "title": "FP-011 - Build PostgreSQL schemas, roles, migrations, and metadata",
+      "body": "bodies/FP-011.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M1 Platform",
+      "priority": "P0",
+      "depends_on": [
+        "FP-010"
+      ],
+      "acceptance_summary": [
+        "Initialization on an empty volume and repeatable migration behavior both succeed.",
+        "The Grafana role cannot write warehouse or metadata objects.",
+        "Every metadata row supports run/source lineage and meaningful status filtering.",
+        "Required schema objects match later PDI and SQL contracts."
+      ],
+      "evidence_requirements": "Attach schema listing, permission tests, and migration logs. Source and Mongo flattening issues can now define concrete tables."
+    },
+    {
+      "id": "FP-012",
+      "title": "FP-012 - Configure MongoDB raw API storage",
+      "body": "bodies/FP-012.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: mongodb",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M1 Platform",
+      "priority": "P0",
+      "depends_on": [
+        "FP-010"
+      ],
+      "acceptance_summary": [
+        "Original JSON is retrievable without passing through PostgreSQL.",
+        "Raw documents can be traced to exact request parameters and run.",
+        "Repeated document processing can detect an existing source/page/ hash.",
+        "Unauthorized roles cannot alter or delete raw evidence."
+      ],
+      "evidence_requirements": "Attach sample synthetic documents, index definitions, and permission tests. J04 and J05 use this contract."
+    },
+    {
+      "id": "FP-013",
+      "title": "FP-013 - Containerize and configure Pentaho Kitchen/Pan",
+      "body": "bodies/FP-013.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: infra",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M1 Platform",
+      "priority": "P0",
+      "depends_on": [
+        "FP-010"
+      ],
+      "acceptance_summary": [
+        "Kitchen and Pan execute the smoke artifacts from a clean container.",
+        "Database credentials come from environment configuration and are absent from XML/logs.",
+        "The committed .kjb/.ktr files open in the designer and run from CLI with consistent results.",
+        "Logs identify the job, transformation, run ID, and failure reason."
+      ],
+      "evidence_requirements": "Attach smoke-job XML paths and execution output. Source jobs should reuse this wrapper rather than invent separate runtimes."
+    },
+    {
+      "id": "FP-014",
+      "title": "FP-014 - Add environment validation and operational wrappers",
+      "body": "bodies/FP-014.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: infra",
+        "area: release",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M1 Platform",
+      "priority": "P0",
+      "depends_on": [
+        "FP-010",
+        "FP-013"
+      ],
+      "acceptance_summary": [
+        "Missing prerequisites produce actionable errors rather than partial silent setup.",
+        "Shell syntax checks pass and commands propagate child-process failures.",
+        "Ordinary startup/shutdown never deletes persistent data.",
+        "Wrappers use the same PDI configuration in local and CI environments."
+      ],
+      "evidence_requirements": "Attach success/failure command examples. FP-043 later extends these wrappers into the full one-command demo."
+    },
+    {
+      "id": "FP-020",
+      "title": "FP-020 - Acquire sources, document licenses, and create fixtures",
+      "body": "bodies/FP-020.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: ingestion",
+        "area: quality",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-003"
+      ],
+      "acceptance_summary": [
+        "A new developer can acquire every source without searching for unnamed datasets.",
+        "CI fixtures require no Kaggle or food API secret and cover positive and negative paths.",
+        "Restricted raw datasets are ignored and redistribution constraints are documented.",
+        "Source hashes and schemas are recorded before loading."
+      ],
+      "evidence_requirements": "Attach source inventory, fixture data dictionary, and acquisition dry run. All source jobs use these canonical inputs."
+    },
+    {
+      "id": "FP-021",
+      "title": "FP-021 - Implement J01 Gym CSV stage ingestion",
+      "body": "bodies/FP-021.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: ingestion",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-011",
+        "FP-013",
+        "FP-020"
+      ],
+      "acceptance_summary": [
+        "Full and fixture Gym inputs load with expected source-to-stage counts.",
+        "Missing or malformed required columns fail with an actionable etl_log event.",
+        "Every stage row is traceable to a source file and run.",
+        "A repeated identical load follows the documented idempotency policy."
+      ],
+      "evidence_requirements": "Attach job paths, parameter list, and source/stage reconciliation. J06 consumes only successfully landed batches."
+    },
+    {
+      "id": "FP-022",
+      "title": "FP-022 - Implement J02 incremental two-period Fitbit ingestion",
+      "body": "bodies/FP-022.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: ingestion",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-011",
+        "FP-013",
+        "FP-020"
+      ],
+      "acceptance_summary": [
+        "Both periods load and are distinguishable throughout stage.",
+        "Watermarks advance only after successful dependent stage processing.",
+        "Repeated input creates no uncontrolled duplicates and late data is recoverable.",
+        "Explicit reset is required for a full reload; no routine job resets watermarks."
+      ],
+      "evidence_requirements": "Attach before/after watermark rows and incremental test counts. J07 handles semantic deduplication and cleaning next."
+    },
+    {
+      "id": "FP-023",
+      "title": "FP-023 - Implement J03 exercise catalog stage ingestion",
+      "body": "bodies/FP-023.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: ingestion",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-011",
+        "FP-013",
+        "FP-020"
+      ],
+      "acceptance_summary": [
+        "All required catalog attributes reach stage without silent truncation.",
+        "Missing required fields and unreadable input fail visibly.",
+        "Stage counts reconcile to source records or documented rejected file rows.",
+        "J08 can rely on stable source keys and lineage columns."
+      ],
+      "evidence_requirements": "Attach a small stage sample and reconciliation output. Do not merge catalog entries with Gym workout types until mapping rules are reviewed."
+    },
+    {
+      "id": "FP-024",
+      "title": "FP-024 - Implement J04 parameterized food API ingestion to MongoDB",
+      "body": "bodies/FP-024.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: mongodb",
+        "area: ingestion",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-012",
+        "FP-013",
+        "FP-020"
+      ],
+      "acceptance_summary": [
+        "At least two pages are processed in a controlled test and no page exceeds the configured limit.",
+        "Transient failure tests retry; permanent/malformed responses fail honestly.",
+        "MongoDB documents reproduce the source response and exact request/run lineage.",
+        "No API key appears in XML, Git history, issue evidence, or logs."
+      ],
+      "evidence_requirements": "Attach sanitized request audit and pagination/retry test output. J05 consumes stored responses rather than calling the API again."
+    },
+    {
+      "id": "FP-025",
+      "title": "FP-025 - Implement J06 Gym cleaning and standardization",
+      "body": "bodies/FP-025.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: postgres",
+        "area: quality",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-021"
+      ],
+      "acceptance_summary": [
+        "Negative fixtures produce expected rejection reasons and no database constraint surprises.",
+        "Valid raw values satisfy documented ranges and category rules.",
+        "Duplicate natural keys are resolved deterministically.",
+        "Stage input equals accepted plus rejected records for the run."
+      ],
+      "evidence_requirements": "Attach transformation paths, category definitions, and positive/negative reconciliation. This raw batch feeds dimensions, workout facts, and ML."
+    },
+    {
+      "id": "FP-026",
+      "title": "FP-026 - Implement J07 Fitbit cleaning and overlap resolution",
+      "body": "bodies/FP-026.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: postgres",
+        "area: quality",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-022"
+      ],
+      "acceptance_summary": [
+        "Overlapping-period fixtures do not double count daily facts.",
+        "Raw grains are explicit and supported by uniqueness constraints.",
+        "Invalid timestamps and impossible values follow rejection/quarantine rules.",
+        "SCD2 weight history can be constructed in event-time order."
+      ],
+      "evidence_requirements": "Attach overlap and late-data test results plus entity reconciliation. Unknown demographics remain unknown rather than inferred."
+    },
+    {
+      "id": "FP-027",
+      "title": "FP-027 - Implement J08 exercise catalog normalization",
+      "body": "bodies/FP-027.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-023"
+      ],
+      "acceptance_summary": [
+        "Known spelling/case variants resolve consistently in fixture tests.",
+        "No catalog row disappears without a logged rejection or mapping reason.",
+        "Normalized output has unique, stable keys and reproducible ordering.",
+        "Gym-to-exercise mapping remains a separate reviewed concern."
+      ],
+      "evidence_requirements": "Attach mapping examples and row-count reconciliation. FP-032 implements dimensional mapping and must document ambiguous matches."
+    },
+    {
+      "id": "FP-028",
+      "title": "FP-028 - Implement J05 MongoDB-to-raw nutrition flattening",
+      "body": "bodies/FP-028.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: mongodb",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M2 Sources",
+      "priority": "P0",
+      "depends_on": [
+        "FP-011",
+        "FP-024"
+      ],
+      "acceptance_summary": [
+        "Raw nutrition rows trace back to a specific MongoDB document and food item.",
+        "Missing values remain null/unknown rather than fabricated values.",
+        "Unit mappings and nutrient selections are documented and fixture-tested.",
+        "Repeated processing of the same document follows idempotent merge rules."
+      ],
+      "evidence_requirements": "Attach JSON-to-row examples and document reconciliation. Nutrition remains food composition, not user intake, in all later artifacts."
+    },
+    {
+      "id": "FP-030",
+      "title": "FP-030 - Implement date and conformed demographic dimensions",
+      "body": "bodies/FP-030.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: dwh",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M3 DWH",
+      "priority": "P0",
+      "depends_on": [
+        "FP-025",
+        "FP-026"
+      ],
+      "acceptance_summary": [
+        "All fact dates resolve to a date key and dimension ranges need no manual panel-specific edits.",
+        "Equivalent category labels across sources use the same conformed values.",
+        "Missing source attributes map to Unknown rather than null keys or guesses.",
+        "Repeated loads do not create duplicate dimension members."
+      ],
+      "evidence_requirements": "Attach category boundary tests and dimension samples. Later facts must use these members rather than local category logic."
+    },
+    {
+      "id": "FP-031",
+      "title": "FP-031 - Implement SCD Type 2 user profiles",
+      "body": "bodies/FP-031.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: dwh",
+        "area: postgres",
+        "area: pdi",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M3 DWH",
+      "priority": "P0",
+      "depends_on": [
+        "FP-026",
+        "FP-030"
+      ],
+      "acceptance_summary": [
+        "A synthetic weight/BMI change creates exactly one new version and closes the previous interval.",
+        "An identical repeated weight record creates no new version.",
+        "Facts before and after a change resolve to different correct profile keys.",
+        "No overlapping intervals or multiple current versions exist after full and incremental tests."
+      ],
+      "evidence_requirements": "Attach before/after profile rows and point-in-time query results. This issue is a mandatory live-demo proof point."
+    },
+    {
+      "id": "FP-032",
+      "title": "FP-032 - Implement workout, exercise, food, and model dimensions",
+      "body": "bodies/FP-032.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: dwh",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M3 DWH",
+      "priority": "P0",
+      "depends_on": [
+        "FP-027",
+        "FP-028",
+        "FP-030"
+      ],
+      "acceptance_summary": [
+        "No fuzzy match is presented as certain without a reviewed mapping rule.",
+        "Food snapshots can select the correct descriptive food version.",
+        "Model runs with different configurations remain distinguishable.",
+        "Dimension reruns preserve stable surrogate references."
+      ],
+      "evidence_requirements": "Attach mapping and unknown-member tests. Workout, nutrition, and prediction facts depend on these keys."
+    },
+    {
+      "id": "FP-033",
+      "title": "FP-033 - Implement the workout fact",
+      "body": "bodies/FP-033.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: dwh",
+        "area: postgres",
+        "area: pdi",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M3 DWH",
+      "priority": "P0",
+      "depends_on": [
+        "FP-025",
+        "FP-030",
+        "FP-032"
+      ],
+      "acceptance_summary": [
+        "Each eligible raw workout appears exactly once at the stated grain.",
+        "No orphan foreign keys exist; legitimate missing descriptors use unknown keys.",
+        "Repeated load of the same batch does not duplicate facts.",
+        "Source/raw/fact reconciliation explains every excluded row."
+      ],
+      "evidence_requirements": "Attach fact sample, constraint results, and reconciliation. ML export and workout reporting use this fact as their canonical input."
+    },
+    {
+      "id": "FP-034",
+      "title": "FP-034 - Implement Fitbit activity, sleep, heart-rate, and weight facts",
+      "body": "bodies/FP-034.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: dwh",
+        "area: postgres",
+        "area: pdi",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M3 DWH",
+      "priority": "P0",
+      "depends_on": [
+        "FP-026",
+        "FP-031"
+      ],
+      "acceptance_summary": [
+        "Activity and sleep can join only on valid source user/date keys.",
+        "Historical facts retain the correct profile version after later weight changes.",
+        "Collection-period overlap does not double count facts.",
+        "All raw eligible/rejected/excluded records are explained in reconciliation."
+      ],
+      "evidence_requirements": "Attach per-entity counts and an SCD2 point-in-time example. Activity/sleep and body dashboards consume these facts."
+    },
+    {
+      "id": "FP-035",
+      "title": "FP-035 - Implement nutrition snapshots and analytical profile views",
+      "body": "bodies/FP-035.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: dwh",
+        "area: postgres",
+        "area: quality",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M3 DWH",
+      "priority": "P0",
+      "depends_on": [
+        "FP-028",
+        "FP-032",
+        "FP-034"
+      ],
+      "acceptance_summary": [
+        "Food rows are reproducible for a selected source snapshot.",
+        "Missing nutrients do not silently become zero in averages or totals.",
+        "No view implies a food item was consumed by a Gym/Fitbit user.",
+        "Nutrition and activity aggregates reconcile to their independent source facts."
+      ],
+      "evidence_requirements": "Attach nutrient coverage queries and limitation text. Any requested causal food/activity conclusion remains explicitly out of scope."
+    },
+    {
+      "id": "FP-036",
+      "title": "FP-036 - Create reporting views, indexes, and read-only access",
+      "body": "bodies/FP-036.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: dwh",
+        "area: postgres",
+        "area: grafana",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M3 DWH",
+      "priority": "P0",
+      "depends_on": [
+        "FP-033",
+        "FP-034",
+        "FP-035"
+      ],
+      "acceptance_summary": [
+        "Dashboard queries do not require direct raw/stage access.",
+        "Views return only the published batch after successful publication.",
+        "Representative filters and drill-down queries use expected indexes without pathological plans.",
+        "The reporting role cannot modify tables, metadata, or batches."
+      ],
+      "evidence_requirements": "Attach view inventory, permission tests, and representative query plans. Prediction views may be extended by FP-054 without breaking existing contracts."
+    },
+    {
+      "id": "FP-040",
+      "title": "FP-040 - Implement the J90 master orchestration job",
+      "body": "bodies/FP-040.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: quality",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M4 Operations",
+      "priority": "P0",
+      "depends_on": [
+        "FP-028",
+        "FP-033",
+        "FP-034",
+        "FP-035"
+      ],
+      "acceptance_summary": [
+        "A fixture run executes all required jobs in the correct order under one run ID.",
+        "Parameters are visible in run metadata and child logs.",
+        "An induced child failure yields a failed/unpublished master status, not false success.",
+        "Restart/rerun follows documented idempotency rules."
+      ],
+      "evidence_requirements": "Attach master-job diagram/XML, parameter matrix, and failure-path log. J12 is integrated as the final quality/publication gate."
+    },
+    {
+      "id": "FP-041",
+      "title": "FP-041 - Implement J12 data-quality tests and batch publication",
+      "body": "bodies/FP-041.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: quality",
+        "area: pdi",
+        "area: postgres",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M4 Operations",
+      "priority": "P0",
+      "depends_on": [
+        "FP-040"
+      ],
+      "acceptance_summary": [
+        "Every check returns a machine-readable pass/fail/warning result linked to a run.",
+        "An induced critical fixture failure blocks publication and is visible in etl_log.",
+        "A warning follows documented threshold behavior without being mislabeled as success.",
+        "After a failed batch, reporting views still return the previous good batch."
+      ],
+      "evidence_requirements": "Attach negative-test output and before/after published-run IDs. ETL monitoring and final demo must reproduce this behavior."
+    },
+    {
+      "id": "FP-042",
+      "title": "FP-042 - Prove reconciliation, lineage, and idempotency",
+      "body": "bodies/FP-042.md",
+      "category": "test",
+      "labels": [
+        "type: test",
+        "area: quality",
+        "area: postgres",
+        "area: pdi",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M4 Operations",
+      "priority": "P0",
+      "depends_on": [
+        "FP-036",
+        "FP-041"
+      ],
+      "acceptance_summary": [
+        "All reconciliation equations pass or fail the run according to severity.",
+        "Second identical run creates no duplicate dimensions, facts, predictions, or watermarks.",
+        "A sampled workout, Fitbit day, and food item can be traced through every layer.",
+        "Reconciliation failures are visible to J12 and Grafana."
+      ],
+      "evidence_requirements": "Attach repeated-run comparison and lineage queries. No dashboard or model issue may use unreconciled data as final evidence."
+    },
+    {
+      "id": "FP-043",
+      "title": "FP-043 - Add cron scheduling and the one-command demo",
+      "body": "bodies/FP-043.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: infra",
+        "area: pdi",
+        "area: release",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M4 Operations",
+      "priority": "P0",
+      "depends_on": [
+        "FP-014",
+        "FP-042"
+      ],
+      "acceptance_summary": [
+        "A fresh clone reaches healthy dashboards and a successful fixture batch using one command.",
+        "Cron invokes the same master path as manual execution and records scheduled runs.",
+        "Overlapping scheduler/manual runs are locked or rejected safely.",
+        "Failures produce nonzero status and actionable logs without deleting persistent data."
+      ],
+      "evidence_requirements": "Attach cold-start timing/log summary and cron dry-run evidence. Full-source credentials remain external to the repository."
+    },
+    {
+      "id": "FP-050",
+      "title": "FP-050 - Prepare leakage-safe Weka datasets and splits",
+      "body": "bodies/FP-050.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: weka",
+        "area: dwh",
+        "area: quality",
+        "priority: P1",
+        "status: planned"
+      ],
+      "milestone": "M5 ML",
+      "priority": "P1",
+      "depends_on": [
+        "FP-033",
+        "FP-034",
+        "FP-042"
+      ],
+      "acceptance_summary": [
+        "The same batch and configuration regenerate identical datasets and splits.",
+        "No target or identifier appears inadvertently in the predictor list.",
+        "Train/test counts and class/target distributions are recorded.",
+        "Missing-value and categorical handling is explicit and reproducible."
+      ],
+      "evidence_requirements": "Attach feature dictionary, split manifest, and dataset hashes. All modeling issues consume the same frozen evaluation contract."
+    },
+    {
+      "id": "FP-051",
+      "title": "FP-051 - Build and evaluate calorie regression",
+      "body": "bodies/FP-051.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: weka",
+        "priority: P1",
+        "status: planned"
+      ],
+      "milestone": "M5 ML",
+      "priority": "P1",
+      "depends_on": [
+        "FP-050"
+      ],
+      "acceptance_summary": [
+        "Metrics are generated from saved output and are reproducible with the recorded seed/config.",
+        "Test data was not used for feature or model selection.",
+        "Prediction output contains fact natural keys, actual/predicted values, split, and model version.",
+        "Documentation compares against baseline rather than reporting an isolated score."
+      ],
+      "evidence_requirements": "Attach sanitized Weka output, metric table, and residual summary. No numerical result is invented before execution."
+    },
+    {
+      "id": "FP-052",
+      "title": "FP-052 - Build and evaluate fitness-level classification",
+      "body": "bodies/FP-052.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: weka",
+        "priority: P1",
+        "status: planned"
+      ],
+      "milestone": "M5 ML",
+      "priority": "P1",
+      "depends_on": [
+        "FP-050"
+      ],
+      "acceptance_summary": [
+        "Confusion-matrix totals reconcile to evaluated observation counts.",
+        "Every test prediction has actual/predicted class and model/run lineage.",
+        "Baseline comparison and class distribution accompany headline accuracy.",
+        "Repeated execution with the same inputs reproduces metrics."
+      ],
+      "evidence_requirements": "Attach actual evaluation output and confusion matrix. Do not select a model solely because it has the most complex algorithm."
+    },
+    {
+      "id": "FP-053",
+      "title": "FP-053 - Implement workout and pulse anomaly detection",
+      "body": "bodies/FP-053.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: weka",
+        "area: quality",
+        "priority: P1",
+        "status: planned"
+      ],
+      "milestone": "M5 ML",
+      "priority": "P1",
+      "depends_on": [
+        "FP-050"
+      ],
+      "acceptance_summary": [
+        "Negative fixtures trigger expected reasons and normal controls are not indiscriminately flagged.",
+        "Anomaly processing does not delete otherwise valid source/fact records.",
+        "Outputs are deterministic for a fixed dataset/configuration where the algorithm permits.",
+        "Grafana can display reason and source lineage for every flag."
+      ],
+      "evidence_requirements": "Attach rule/threshold definitions and fixture outcomes. Interpret results as investigation signals only."
+    },
+    {
+      "id": "FP-054",
+      "title": "FP-054 - Implement J11 model and anomaly reload",
+      "body": "bodies/FP-054.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: pdi",
+        "area: dwh",
+        "area: weka",
+        "priority: P1",
+        "status: planned"
+      ],
+      "milestone": "M5 ML",
+      "priority": "P1",
+      "depends_on": [
+        "FP-040",
+        "FP-051",
+        "FP-052",
+        "FP-053"
+      ],
+      "acceptance_summary": [
+        "Every prediction/anomaly resolves to a valid source fact and model/rule version.",
+        "Reloading the same output creates no duplicates.",
+        "Output counts reconcile to Weka files and malformed files fail visibly.",
+        "Reporting views expose model-run selection and evaluation split."
+      ],
+      "evidence_requirements": "Attach J11 paths, reload counts, and sample model lineage. FP-066 visualizes only successfully reloaded results."
+    },
+    {
+      "id": "FP-060",
+      "title": "FP-060 - Provision Grafana and establish common dashboard UX",
+      "body": "bodies/FP-060.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: infra",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P0",
+      "depends_on": [
+        "FP-010",
+        "FP-014",
+        "FP-036"
+      ],
+      "acceptance_summary": [
+        "A fresh Grafana container loads dashboards without manual import.",
+        "The datasource cannot execute writes and no admin credential is embedded in dashboard JSON.",
+        "Shared variables produce valid SQL for single, multiple, and All selections where supported.",
+        "Navigation and data links preserve intended filters/time range."
+      ],
+      "evidence_requirements": "Attach provisioning paths and fresh-start screenshots. Subsequent dashboard issues follow this common UX contract."
+    },
+    {
+      "id": "FP-061",
+      "title": "FP-061 - Build the executive KPI dashboard",
+      "body": "bodies/FP-061.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: dwh",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P0",
+      "depends_on": [
+        "FP-036",
+        "FP-060"
+      ],
+      "acceptance_summary": [
+        "Every KPI matches its reporting-view SQL for a fixed fixture batch.",
+        "No KPI adds Gym and Fitbit people as if they were one population.",
+        "Panel units, time ranges, and last-successful-batch status are visible.",
+        "Links open the correct filtered detail dashboard."
+      ],
+      "evidence_requirements": "Attach dashboard JSON, screenshots, and KPI reconciliation queries. This dashboard opens the live demonstration."
+    },
+    {
+      "id": "FP-062",
+      "title": "FP-062 - Build the workout performance report",
+      "body": "bodies/FP-062.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: dwh",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P0",
+      "depends_on": [
+        "FP-033",
+        "FP-060"
+      ],
+      "acceptance_summary": [
+        "Filters and sorting change results correctly and do not produce invalid SQL.",
+        "A fixed-filter panel total reconciles directly to fact_workout.",
+        "Drill-down identifies the selected workout/type without ambiguous joins.",
+        "Empty selections and unknown values have usable no-data behavior."
+      ],
+      "evidence_requirements": "Attach interaction screenshots/video links and SQL reconciliation. Include this report in the final dynamic-report demo."
+    },
+    {
+      "id": "FP-063",
+      "title": "FP-063 - Build the activity and sleep report",
+      "body": "bodies/FP-063.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: dwh",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P0",
+      "depends_on": [
+        "FP-034",
+        "FP-060"
+      ],
+      "acceptance_summary": [
+        "Join keys preserve source user/date grain and do not cross periods incorrectly.",
+        "Missing sleep remains missing and coverage is visible.",
+        "Selected KPIs reconcile to underlying facts for a fixed user/date range.",
+        "Sortable tables and data links work with active filters."
+      ],
+      "evidence_requirements": "Attach coverage tests, screenshots, and a sample user/day trace. Use real measured conclusions in the final documentation."
+    },
+    {
+      "id": "FP-064",
+      "title": "FP-064 - Build the body-composition and SCD2 report",
+      "body": "bodies/FP-064.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: dwh",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P0",
+      "depends_on": [
+        "FP-031",
+        "FP-034",
+        "FP-060"
+      ],
+      "acceptance_summary": [
+        "A selected historical date shows the correct SCD2 version, not always the current profile.",
+        "BMI boundary cases match the metric dictionary.",
+        "Trend values reconcile to weight facts and do not duplicate overlapping periods.",
+        "Unknown attributes remain visibly unknown."
+      ],
+      "evidence_requirements": "Attach the same historical-change example used in FP-031 and dashboard screenshots. This is a high-value complexity demonstration."
+    },
+    {
+      "id": "FP-065",
+      "title": "FP-065 - Build the nutrition and activity profile report",
+      "body": "bodies/FP-065.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: dwh",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P0",
+      "depends_on": [
+        "FP-035",
+        "FP-060"
+      ],
+      "acceptance_summary": [
+        "Nutrient values reconcile to a selected food snapshot and unit mapping.",
+        "Missing nutrients are not treated as zero unless the source explicitly reports zero.",
+        "The limitation is visible on the dashboard, not hidden only in documentation.",
+        "No panel or caption asserts unobserved consumption or causality."
+      ],
+      "evidence_requirements": "Attach nutrient reconciliation and dashboard screenshots. Record any instructor clarification in MANAGEMENT.md."
+    },
+    {
+      "id": "FP-066",
+      "title": "FP-066 - Build the model results and anomaly report",
+      "body": "bodies/FP-066.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: weka",
+        "area: dwh",
+        "priority: P1",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P1",
+      "depends_on": [
+        "FP-054",
+        "FP-060"
+      ],
+      "acceptance_summary": [
+        "Displayed metrics reconcile exactly to reloaded Weka output.",
+        "Confusion matrix and residual counts match the selected evaluation split.",
+        "Anomalies link to valid facts and retain investigation context.",
+        "No test metric is mislabeled as training performance or vice versa."
+      ],
+      "evidence_requirements": "Attach model-run screenshots and SQL/metric reconciliation. Final conclusions must reflect the selected evaluated model."
+    },
+    {
+      "id": "FP-067",
+      "title": "FP-067 - Build ETL monitoring and quality drill-down",
+      "body": "bodies/FP-067.md",
+      "category": "feature",
+      "labels": [
+        "type: feature",
+        "area: grafana",
+        "area: quality",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M6 BI",
+      "priority": "P0",
+      "depends_on": [
+        "FP-042",
+        "FP-060"
+      ],
+      "acceptance_summary": [
+        "An induced failed test appears with expected/actual values and run lineage.",
+        "Run durations and counts reconcile to metadata tables.",
+        "Published and latest attempted runs are never visually conflated.",
+        "Filters, sorting, and drill-down work for successful and failed runs."
+      ],
+      "evidence_requirements": "Attach success/failure dashboard screenshots. FP-041’s induced failure is reproduced during the final demo."
+    },
+    {
+      "id": "FP-070",
+      "title": "FP-070 - Automate end-to-end tests and GitHub Actions",
+      "body": "bodies/FP-070.md",
+      "category": "test",
+      "labels": [
+        "type: test",
+        "area: quality",
+        "area: release",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M7 Release",
+      "priority": "P0",
+      "depends_on": [
+        "FP-043",
+        "FP-054",
+        "FP-061",
+        "FP-062",
+        "FP-063",
+        "FP-064",
+        "FP-065",
+        "FP-066",
+        "FP-067"
+      ],
+      "acceptance_summary": [
+        "Required CI passes from a clean public checkout with no Kaggle/API secret.",
+        "A deliberate test fixture failure fails the workflow rather than only printing a warning.",
+        "Repeated-run and publish-gate tests execute automatically.",
+        "Live-source tests never expose secrets and are not required for ordinary public CI."
+      ],
+      "evidence_requirements": "Attach successful workflow URL and negative-test evidence. Update README badges and test commands."
+    },
+    {
+      "id": "FP-071",
+      "title": "FP-071 - Harden reproducibility, security, recovery, and performance",
+      "body": "bodies/FP-071.md",
+      "category": "test",
+      "labels": [
+        "type: test",
+        "area: release",
+        "area: infra",
+        "area: quality",
+        "priority: P1",
+        "status: planned"
+      ],
+      "milestone": "M7 Release",
+      "priority": "P1",
+      "depends_on": [
+        "FP-070"
+      ],
+      "acceptance_summary": [
+        "A second clean environment can reproduce the system using documentation alone.",
+        "No secrets, restricted raw data, or unnecessary writable reporting credentials are present.",
+        "Service and failed-run recovery procedures are tested and documented.",
+        "Dashboard and pipeline resource requirements are stated honestly."
+      ],
+      "evidence_requirements": "Attach hardening checklist, timing summary, and recovery evidence. Record remaining limitations instead of concealing them."
+    },
+    {
+      "id": "FP-072",
+      "title": "FP-072 - Produce the five-page submission documentation",
+      "body": "bodies/FP-072.md",
+      "category": "docs",
+      "labels": [
+        "type: docs",
+        "area: release",
+        "area: docs",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M7 Release",
+      "priority": "P0",
+      "depends_on": [
+        "FP-071"
+      ],
+      "acceptance_summary": [
+        "The final submitted PDF is no more than five pages and remains readable.",
+        "Every diagram, metric, and conclusion reflects implemented behavior and measured output.",
+        "Population and nutrition limitations are stated without undermining valid findings.",
+        "Repository quick start and longer engineering docs remain linked but are not used to evade the limit."
+      ],
+      "evidence_requirements": "Attach final PDF, page-count verification, and source document. Replace all placeholders before closure."
+    },
+    {
+      "id": "FP-073",
+      "title": "FP-073 - Script and rehearse the live demonstration",
+      "body": "bodies/FP-073.md",
+      "category": "test",
+      "labels": [
+        "type: test",
+        "area: release",
+        "area: docs",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M7 Release",
+      "priority": "P0",
+      "depends_on": [
+        "FP-072"
+      ],
+      "acceptance_summary": [
+        "A full rehearsal completes within the agreed presentation time without unexplained manual fixes.",
+        "Every explicit specification feature is shown or its evidence location is identified.",
+        "Failure/recovery steps have been rehearsed and credentials are never displayed.",
+        "Final conclusions match dashboard and model evidence."
+      ],
+      "evidence_requirements": "Attach timed demo checklist, selected screenshots, and recovery notes. Record any last-minute blocker in MANAGEMENT.md."
+    },
+    {
+      "id": "FP-074",
+      "title": "FP-074 - Perform the final specification and traceability audit",
+      "body": "bodies/FP-074.md",
+      "category": "test",
+      "labels": [
+        "type: test",
+        "area: release",
+        "area: quality",
+        "area: github",
+        "priority: P0",
+        "status: planned"
+      ],
+      "milestone": "M7 Release",
+      "priority": "P0",
+      "depends_on": [
+        "FP-073"
+      ],
+      "acceptance_summary": [
+        "No explicit requirement lacks a passing artifact or an explicitly documented approved deviation.",
+        "Full real data is loaded; sample fixtures are not misrepresented as final results.",
+        "Two consecutive ETL runs reconcile and remain idempotent, and the DQ failure gate is reproducible.",
+        "Public CI and issue audit are green, final documentation is five pages or fewer, and demo readiness is recorded."
+      ],
+      "evidence_requirements": "Publish the final audit checklist and release-candidate references. Any tag/release or other Git mutation requires the user’s explicit approval."
     }
   ]
 }

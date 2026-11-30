@@ -1,6 +1,7 @@
 {
   "name": "FitPulse BI delivery",
   "description": "Track implementation of the FitPulse business intelligence system.",
-  "status_options": ["Backlog", "Ready", "In progress", "In review", "Done"],
+  "status_options": ["Backlog", "Ready", "In progress", "Review", "Blocked", "Done"],
+  "default_status": "Backlog",
   "issue_manifest": "issues/manifest.json"
 }

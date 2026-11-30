@@ -1,8 +1,49 @@
-# Specification-to-issue traceability
+# Specifikáció–issue–bizonyíték nyomon követhetőség
 
-| Requirement area | Implementation evidence | Planning issue |
-| --- | --- | --- |
-| Local service orchestration | `compose.yaml`, `fitpulse` | FP-001 |
-| Analytical schema and repeatable SQL checks | `sql/migrations/`, `sql/tests/` | FP-002 |
-| ETL, MongoDB, dashboards, and ML configuration | `pdi/`, `mongo/init/`, `grafana/`, `ml/config/` | FP-003 |
-| Governance and acceptance tracking | `planning/issues/manifest.json`, `docs/evidence/` | FP-003 |
+Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az issue-khoz. Az FP-003 bővíti forrás-, metrika- és architektúraszerződésekkel; az FP-074 végzi a végső, tételes auditot. A „Tervezett” státusz nem jelent implementált képességet.
+
+| Követelményterület | Elsődleges issue-k | Implementációs vagy bizonyítéki hely | Állapot |
+| --- | --- | --- | --- |
+| Repóalap, jóváhagyott specifikáció, titok- és adatkizárás | FP-001 | `README.md`, `CONTRIBUTING.md`, `.gitignore`, `docs/specification.md`, `docs/evidence/FP-001.md` | Helyileg implementálva, PR/bizonyíték alatt |
+| 47 issue, címkék, mérföldkövek, projekt és életciklus | FP-002 | `planning/`, `scripts/github/`, `docs/github-governance.md`, `docs/evidence/FP-002.md` | Helyileg implementálva, GH-hitelesítés szükséges |
+| Architektúra, forrásszerződések, metrikák és analitikai korlátok | FP-003 | `docs/architecture.md`, részletes `planning/traceability.md` | Tervezett |
+| Rögzített és macOS-on ellenőrzött PDI/Java/Weka toolchain | FP-004 | Verziós ADR és tisztított smoke-naplók | Tervezett |
+| PostgreSQL, MongoDB és Grafana Compose-alap | FP-010 | `compose.yaml`, perzisztencia- és healthcheck-bizonyíték | Tervezett |
+| Stage/raw/dwh/etl sémák, szerepkörök és metaadatok | FP-011 | `sql/migrations/`, jogosultsági és migrációs tesztek | Tervezett |
+| Eredeti API-JSON és request-lineage MongoDB-ben | FP-012 | `mongo/init/`, index- és jogosultsági tesztek | Tervezett |
+| Kitchen/Pan futtatás és külső konfiguráció | FP-013 | `pdi/`, runtime-wrapperek és smoke-naplók | Tervezett |
+| Biztonságos operatóri belépési pont | FP-014, FP-043 | `fitpulse`, `scripts/`, hiba- és demónaplók | Tervezett |
+| Négy forrás, licencek, hashek és offline fixture-ök | FP-020 | Forrásleltár, `data/samples/`, akvizíciós dry-run | Tervezett |
+| Gym CSV stage és tisztítás | FP-021, FP-025 | J01/J06 PDI-artefaktumok, reject- és count-egyeztetés | Tervezett |
+| Kétidőszakos, inkrementális Fitbit-betöltés | FP-022, FP-026 | J02/J07, watermark- és átfedéstesztek | Tervezett |
+| Gyakorlatkatalógus stage és normalizálás | FP-023, FP-027 | J03/J08, mapping- és lineage-bizonyíték | Tervezett |
+| Parametrizált, lapozó és hibakezelő élelmiszer-API | FP-024 | J04, Mongo audit, retry/paginációs tesztek | Tervezett |
+| MongoDB → raw nutriciós lapítás | FP-028 | J05, dokumentum–sor egyeztetés | Tervezett |
+| Dátum és konformált demográfiai dimenziók | FP-030 | Dimenzió-SQL/PDI és határeset-tesztek | Tervezett |
+| Fitbit SCD Type 2 profiltörténet | FP-031 | J09, nemátfedő intervallumok és point-in-time bizonyíték | Tervezett |
+| Workout/exercise/food/model dimenziók | FP-032 | J09 és stabil kulcsú dimenziótesztek | Tervezett |
+| Workout tény | FP-033 | J10, FK- és idempotenciatesztek | Tervezett |
+| Aktivitás, alvás, pulzus és súly tények | FP-034 | J10, user/date grain és SCD2-ellenőrzések | Tervezett |
+| Független nutriciós és aktivitási profilok | FP-035 | Snapshot tény, coverage és korlátozást rögzítő view-k | Tervezett |
+| Indexelt, read-only riportszerződések | FP-036 | `sql/reporting/`, permission- és query-plan bizonyíték | Tervezett |
+| J90 mesterjob és kontrollált paraméterek | FP-040 | `pdi/jobs/`, run metadata és failure-path napló | Tervezett |
+| Adatminőségi kapu és utolsó jó batch védelme | FP-041 | J12, `etl_log`, negatív publikációs teszt | Tervezett |
+| Végigvezethető lineage, egyeztetés és idempotencia | FP-042 | Reconciliation SQL és kétszeri futtatás bizonyítéka | Tervezett |
+| Cron és egyparancsos demó | FP-043 | Scheduler-konfiguráció és cold-start napló | Tervezett |
+| Szivárgásmentes Weka-adat és rögzített split | FP-050 | Feature dictionary, split manifest és adathash | Tervezett |
+| Kalóriaregresszió baseline-nal | FP-051 | Valós Weka-kimenet, RMSE/MAE és reziduumok | Tervezett |
+| Edzettségiosztályozás osztálytudatos értékeléssel | FP-052 | Valós Weka-kimenet és konfúziós mátrix | Tervezett |
+| Workout/pulzus anomáliajelzés | FP-053 | Szabály-/modellverzió, okkód és fixture-eredmények | Tervezett |
+| Modellek és anomáliák visszatöltése | FP-054 | J11, stabil kulcsok és reload-egyeztetés | Tervezett |
+| Közös Grafana UX és automatikus provisioning | FP-060 | `grafana/provisioning/`, változó- és jogosultságtesztek | Tervezett |
+| Vezetői KPI-dashboard | FP-061 | Dashboard JSON és KPI-egyeztetés | Tervezett |
+| Edzésteljesítmény-riport | FP-062 | Szűrők, rendezés, drill-down és SQL-egyeztetés | Tervezett |
+| Aktivitás–alvás riport | FP-063 | Grain- és hiányzóalvástesztek, dashboard JSON | Tervezett |
+| Testösszetétel és SCD2 riport | FP-064 | Történeti profil- és határeset-bizonyíték | Tervezett |
+| Nutriciós és független aktivitási riport | FP-065 | Látható korlátozás és nutrient-coverage ellenőrzés | Tervezett |
+| Modell- és anomáliariport | FP-066 | Split- és metrikaegyeztetés, drill-down | Tervezett |
+| ETL-monitorozás és minőségi drill-down | FP-067 | Sikeres/hibás run, severity és published-batch panelek | Tervezett |
+| Offline end-to-end CI | FP-070 | `.github/workflows/`, negatív és ismételt futtatási bizonyíték | Tervezett |
+| Reprodukálhatóság, biztonság, recovery és teljesítmény | FP-071 | Hardening checklist és recovery-bizonyíték | Tervezett |
+| Legfeljebb ötoldalas leadandó | FP-072 | `docs/final/`, oldalszám-ellenőrzés | Tervezett |
+| Élő demó és végleges audit | FP-073, FP-074 | Időzített checklist, traceability- és release-audit | Tervezett |

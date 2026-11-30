@@ -1,10 +1,10 @@
 [
-  {
-    "title": "Foundation",
-    "description": "Establish a reproducible local BI foundation and baseline analytical model."
-  },
-  {
-    "title": "Analytics",
-    "description": "Expand reporting, data quality, and model-supported insight capabilities."
-  }
+  {"title":"M0 Foundation","description":"Repository, GitHub governance, source contracts, and verified toolchain decisions."},
+  {"title":"M1 Platform","description":"Healthy local databases, reporting, PDI runtime, and safe operational wrappers."},
+  {"title":"M2 Sources","description":"All four logical sources landed, cleaned, deduplicated, and auditable."},
+  {"title":"M3 DWH","description":"Conformed dimensions, SCD2 profiles, facts, and reporting contracts reconcile."},
+  {"title":"M4 Operations","description":"Master orchestration, quality publication gate, scheduling, and one-command demo."},
+  {"title":"M5 ML","description":"Reproducible Weka evaluation and model/anomaly reload with lineage."},
+  {"title":"M6 BI","description":"Seven provisioned, dynamic, and verified Grafana dashboards."},
+  {"title":"M7 Release","description":"Offline CI, hardening, final documentation, rehearsal, and specification audit."}
 ]

@@ -1,0 +1,8 @@
+Command: git check-ignore -v <test paths>
+
+.gitignore:2:.env	.env
+.gitignore:12:data/raw/	data/raw/example.csv
+.gitignore:14:data/generated/	data/generated/demo.csv
+.gitignore:41:logs/	logs/run.log
+.gitignore:35:ml/models/	ml/models/test.model
+.gitignore:25:.kettle/	.kettle/kettle.properties
