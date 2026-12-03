@@ -55,6 +55,22 @@ class GitHubScriptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("DRY RUN", result.stdout)
 
+    def test_valid_completion_dry_run_without_evidence(self) -> None:
+        result = subprocess.run(
+            [
+                str(ROOT / "scripts/github/complete_issue.sh"),
+                "FP-001",
+                "--pr",
+                "https://github.com/imtaki/FitPulse_BI/pull/123",
+            ],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("DRY RUN", result.stdout)
+
     def test_next_issue_returns_open_work_with_closed_dependencies(self) -> None:
         issues = [self.github_issue("FP-001", "CLOSED"), self.github_issue("FP-002", "OPEN")]
         result = self.run_with_mock_github("next_issue.sh", issues)
