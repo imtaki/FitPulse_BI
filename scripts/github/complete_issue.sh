@@ -2,7 +2,7 @@
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 
-[[ $# -ge 5 ]] || fp_die "Usage: complete_issue.sh FP-XXX --pr URL --evidence PATH_OR_URL [--apply]"
+[[ $# -ge 3 ]] || fp_die "Usage: complete_issue.sh FP-XXX --pr URL [--evidence PATH_OR_URL] [--apply]"
 key="$1"
 shift
 pr_url=""
@@ -34,18 +34,26 @@ else
 fi
 [[ "$key" =~ ^FP-[0-9]{3}$ ]] || fp_die "Invalid issue key: $key"
 [[ "$pr_url" =~ ^https://github\.com/[^/]+/[^/]+/pull/[0-9]+$ ]] || fp_die "--pr must be a GitHub pull request URL."
-[[ -n "$evidence" ]] || fp_die "--evidence is required."
-if [[ "$evidence" =~ ^https:// ]]; then
-  :
-else
-  [[ "$evidence" != /* && "$evidence" != *".."* ]] || fp_die "Evidence path must be relative and stay inside the repository."
-  [[ -f "$FP_ROOT/$evidence" ]] || fp_die "Evidence file does not exist: $evidence"
+if [[ -n "$evidence" ]]; then
+  if [[ "$evidence" =~ ^https:// ]]; then
+    :
+  else
+    [[ "$evidence" != /* && "$evidence" != *".."* ]] || fp_die "Evidence path must be relative and stay inside the repository."
+    [[ -f "$FP_ROOT/$evidence" ]] || fp_die "Evidence file does not exist: $evidence"
+  fi
 fi
 jq -e --arg key "$key" '.issues[] | select(.id == $key)' "$FP_MANIFEST" >/dev/null || fp_die "Unknown issue key: $key"
 
-comment="<!-- fitpulse:completion -->"$'\n\n'"A munkafázis elfogadási bizonyítéka:"$'\n\n'"- PR: $pr_url"$'\n'"- Bizonyíték: $evidence"
+comment="<!-- fitpulse:completion -->"$'\n\n'"A munkafázis lezárási hivatkozásai:"$'\n\n'"- PR: $pr_url"
+if [[ -n "$evidence" ]]; then
+  comment+=$'\n'"- Bizonyíték: $evidence"
+fi
 if (( FP_APPLY == 0 )); then
-  printf '[dry-run] Would comment on and close %s with PR %s and evidence %s.\n' "$key" "$pr_url" "$evidence"
+  if [[ -n "$evidence" ]]; then
+    printf '[dry-run] Would comment on and close %s with PR %s and evidence %s.\n' "$key" "$pr_url" "$evidence"
+  else
+    printf '[dry-run] Would comment on and close %s with PR %s.\n' "$key" "$pr_url"
+  fi
   exit 0
 fi
 

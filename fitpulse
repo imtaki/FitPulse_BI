@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+usage() {
+  cat <<'EOF'
+Usage: ./fitpulse <command> [args]
+
+Commands:
+  up          Start PostgreSQL, MongoDB, and Grafana services (non-destructive)
+  down        Stop services without removing persistent volumes
+  status      Show service health and container status
+  test        Run offline repository validation and unit tests
+  etl <job>   Run a PDI job (.kjb) via pdi/run_kitchen.sh
+  reset       Stop services and remove volumes (requires --confirm-destructive)
+
+Exit codes:
+  0  Success
+  1  Prerequisite or runtime failure
+  2  Invalid usage
+EOF
+}
+
+require_cmd() {
+  command -v "$1" >/dev/null 2>&1 || {
+    echo "ERROR: Required command '$1' not found. Please install it and retry." >&2
+    exit 1
+  }
+}
+
+require_compose_prereqs() {
+  require_cmd docker
+  docker compose version >/dev/null 2>&1 || {
+    echo "ERROR: 'docker compose' is not available. Update Docker Desktop / Compose." >&2
+    exit 1
+  }
+  [[ -f "$ROOT_DIR/compose.yaml" ]] || {
+    echo "ERROR: compose.yaml not found in $ROOT_DIR." >&2
+    exit 1
+  }
+  if [[ ! -f "$ROOT_DIR/.env" ]]; then
+    echo "ERROR: .env file not found. Copy .env.example to .env and set local values first." >&2
+    exit 1
+  fi
+}
+
+cmd="${1:-}"
+if [[ -z "$cmd" || "$cmd" == "-h" || "$cmd" == "--help" ]]; then
+  usage
+  exit 0
+fi
+shift
+
+case "$cmd" in
+  up)
+    require_compose_prereqs
+    exec docker compose -f "$ROOT_DIR/compose.yaml" up -d --wait
+    ;;
+  down)
+    require_compose_prereqs
+    exec docker compose -f "$ROOT_DIR/compose.yaml" down
+    ;;
+  status)
+    require_compose_prereqs
+    exec docker compose -f "$ROOT_DIR/compose.yaml" ps
+    ;;
+  test)
+    require_cmd python3
+    python3 "$ROOT_DIR/scripts/validate.py"
+    python3 -m unittest discover -s "$ROOT_DIR/scripts/tests" -v
+    bash -n "$ROOT_DIR/fitpulse" "$ROOT_DIR/pdi/run_kitchen.sh" "$ROOT_DIR/pdi/run_pan.sh" "$ROOT_DIR"/scripts/github/*.sh
+    ;;
+  etl)
+    [[ $# -ge 1 ]] || { echo "ERROR: 'etl' requires a .kjb job path." >&2; exit 2; }
+    exec "$ROOT_DIR/pdi/run_kitchen.sh" "$@"
+    ;;
+  reset)
+    if [[ "${1:-}" != "--confirm-destructive" ]]; then
+      echo "ERROR: 'reset' deletes all persistent volumes. Pass --confirm-destructive to proceed." >&2
+      exit 2
+    fi
+    require_compose_prereqs
+    exec docker compose -f "$ROOT_DIR/compose.yaml" down -v
+    ;;
+  *)
+    echo "ERROR: Unknown command '$cmd'." >&2
+    usage >&2
+    exit 2
+    ;;
+esac

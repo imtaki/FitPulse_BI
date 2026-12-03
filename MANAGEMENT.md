@@ -64,7 +64,6 @@ A `fitpulse` indító, ETL-, teszt- és demóparancsok az FP-014/FP-043 issue-kb
 
 ## Hitelesítés és adatok
 
-- GitHub CLI: aktív `imtaki` hitelesítés; a projekttáblához `project` jogosultság még szükséges.
 - `.env`: nincs létrehozva; példaértékek a `.env.example` fájlban találhatók.
 - Kaggle/API-kulcs: nincs a repóban és nincs szükség rá az offline validációhoz.
 - Nyers forrásadat: nincs letöltve vagy commitolva.

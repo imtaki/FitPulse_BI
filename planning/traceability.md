@@ -6,13 +6,13 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | --- | --- | --- | --- |
 | Repóalap, jóváhagyott specifikáció, titok- és adatkizárás | FP-001 | `README.md`, `CONTRIBUTING.md`, `.gitignore`, `docs/specification.md`, `docs/evidence/FP-001.md` | Lezárt #2; PR #49; zöld CI |
 | 47 issue, címkék, mérföldkövek, projekt és életciklus | FP-002 | `planning/`, `scripts/github/`, `docs/github-governance.md`, `docs/evidence/FP-002.md` | Issue-k szinkronizálva és hozzárendelve; projekttábla-jogosultság szükséges |
-| Architektúra, forrásszerződések, metrikák és analitikai korlátok | FP-003 | `docs/architecture.md`, részletes `planning/traceability.md` | Tervezett |
-| Rögzített és macOS-on ellenőrzött PDI/Java/Weka toolchain | FP-004 | Verziós ADR és tisztított smoke-naplók | Tervezett |
-| PostgreSQL, MongoDB és Grafana Compose-alap | FP-010 | `compose.yaml`, perzisztencia- és healthcheck-bizonyíték | Tervezett |
-| Stage/raw/dwh/etl sémák, szerepkörök és metaadatok | FP-011 | `sql/migrations/`, jogosultsági és migrációs tesztek | Tervezett |
-| Eredeti API-JSON és request-lineage MongoDB-ben | FP-012 | `mongo/init/`, index- és jogosultsági tesztek | Tervezett |
-| Kitchen/Pan futtatás és külső konfiguráció | FP-013 | `pdi/`, runtime-wrapperek és smoke-naplók | Tervezett |
-| Biztonságos operatóri belépési pont | FP-014, FP-043 | `fitpulse`, `scripts/`, hiba- és demónaplók | Tervezett |
+| Architektúra, forrásszerződések, metrikák és analitikai korlátok | FP-003 | `docs/architecture.md`, részletes `planning/traceability.md` | Folyamatban |
+| Rögzített és macOS-on ellenőrzött PDI/Java/Weka toolchain | FP-004 | `docs/adr/001-toolchain-and-platform.md` | Folyamatban (ADR kész, helyi telepítés szükséges) |
+| PostgreSQL, MongoDB és Grafana Compose-alap | FP-010 | `compose.yaml`, perzisztencia- és healthcheck-bizonyíték | Folyamatban (`compose.yaml` létrehozva) |
+| Stage/raw/dwh/etl sémák, szerepkörök és metaadatok | FP-011 | `sql/migrations/`, jogosultsági és migrációs tesztek | Folyamatban (`001`, `002` migrációk létrehozva) |
+| Eredeti API-JSON és request-lineage MongoDB-ben | FP-012 | `mongo/init/`, index- és jogosultsági tesztek | Folyamatban (`01_init_collections.js` létrehozva) |
+| Kitchen/Pan futtatás és külső konfiguráció | FP-013 | `pdi/`, runtime-wrapperek és smoke-naplók | Folyamatban (`run_kitchen.sh`, `run_pan.sh`, smoke XML-ek) |
+| Biztonságos operatóri belépési pont | FP-014, FP-043 | `fitpulse`, `scripts/`, hiba- és demónaplók | Folyamatban (`./fitpulse` létrehozva) |
 | Négy forrás, licencek, hashek és offline fixture-ök | FP-020 | Forrásleltár, `data/samples/`, akvizíciós dry-run | Tervezett |
 | Gym CSV stage és tisztítás | FP-021, FP-025 | J01/J06 PDI-artefaktumok, reject- és count-egyeztetés | Tervezett |
 | Kétidőszakos, inkrementális Fitbit-betöltés | FP-022, FP-026 | J02/J07, watermark- és átfedéstesztek | Tervezett |

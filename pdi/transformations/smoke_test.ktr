@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>smoke_test</name>
+    <description>FP-013 minimal PDI smoke transformation</description>
+  </info>
+  <order>
+    <hop>
+      <from>Generate Rows</from>
+      <to>Dummy</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Generate Rows</name>
+    <type>RowGenerator</type>
+    <limit>1</limit>
+    <GUI><xloc>100</xloc><yloc>100</yloc></GUI>
+  </step>
+  <step>
+    <name>Dummy</name>
+    <type>Dummy</type>
+    <GUI><xloc>300</xloc><yloc>100</yloc></GUI>
+  </step>
+</transformation>
