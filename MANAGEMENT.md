@@ -1,6 +1,12 @@
 # FitPulse BI – műszaki és munkafázis-átadás
 
-## Emberi állapot
+## M3 adattárház átadása
+
+- Az FP-030–FP-036 SQL-implementációja, a J09/J10 jobdefiníció és a szintetikus elfogadási tesztek elkészültek. A futtatási sorrend és a riportnézetek szerződése az [adattárház útmutatójában](docs/warehouse.md) található.
+- A 26 helyi teszt és a PostgreSQL 16.16 elfogadási forgatókönyv eredménye a [tesztjegyzőkönyvben](docs/evidence/FP-030-036.md) szerepel. A teljes Pentaho- és forrásfuttatás ellenőrzése nyitott.
+- A következő adattárházi lépés a J09/J10 integrálása a J90-be (FP-040), majd a J12 minőségi és publikálási kapu (FP-041).
+
+## M0 munkafázis átadása
 
 | Mező | Aktuális érték |
 | --- | --- |

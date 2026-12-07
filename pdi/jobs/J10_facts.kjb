@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J10_facts</name>
+  <description>FP-033 to FP-035 facts and reconciliation</description>
+  <parameters>
+    <parameter>
+      <name>BATCH_ID</name>
+      <default_value>0</default_value>
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+    </entry>
+    <entry>
+      <name>Load Warehouse Facts</name>
+      <type>SQL</type>
+      <sqlfromfile>T</sqlfromfile>
+      <sqlfilename>${Internal.Job.Filename.Directory}/../../sql/etl/J10_facts.sql</sqlfilename>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <connection>fitpulse_pg</connection>
+      <sendOneStatement>T</sendOneStatement>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Load Warehouse Facts</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Load Warehouse Facts</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
+</job>

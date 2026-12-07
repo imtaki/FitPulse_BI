@@ -17,6 +17,16 @@ class EtlContractsTests(unittest.TestCase):
    root=ET.parse(path).getroot(); self.assertTrue(root.findall('.//connection'))
    self.assertTrue(root.findall('./parameters/parameter[name="BATCH_ID"]'))
    self.assertIn(f'{path.stem.split("_")[0]}_',root.findtext('.//sqlfilename',''))
+ def test_warehouse_jobs_execute_the_batch_loads(self):
+  for job in ('J09_dimensions', 'J10_facts'):
+   root = ET.parse(ROOT / f'pdi/jobs/{job}.kjb').getroot()
+   entry = root.find("./entries/entry[type='SQL']")
+   self.assertIsNotNone(entry)
+   self.assertEqual(entry.findtext('sqlfilename').rsplit('/', 1)[-1], job + '.sql')
+   self.assertEqual(entry.findtext('useVariableSubstitution'), 'T')
+   self.assertEqual(entry.findtext('sendOneStatement'), 'T')
+   self.assertIsNotNone(root.find('./parameters/parameter[name="BATCH_ID"]'))
+   self.assertTrue((ROOT / f'sql/etl/{job}.sql').is_file())
  def test_food_jobs_use_shared_capture_and_load_entrypoint(self):
   for job in ('J04_food_api_mongo', 'J05_mongo_to_raw_nutrition'):
    root = ET.parse(ROOT / f'pdi/jobs/{job}.kjb').getroot()

@@ -33,16 +33,16 @@ WITH parsed AS (
   ON CONFLICT(batch_id,stage_id) DO NOTHING RETURNING 1
 )
 INSERT INTO raw.gym_workout(natural_key,batch_id,age,age_band,gender,weight_kg,height_m,bmi,bmi_category,max_bpm,avg_bpm,resting_bpm,duration_minutes,calories_burned,workout_type,experience_level,source_file)
-SELECT DISTINCT ON (md5(concat_ws('|',age,gender,weight_kg,height_m,workout_type,calories_burned,session_duration_hours)))
-  md5(concat_ws('|',age,gender,weight_kg,height_m,workout_type,calories_burned,session_duration_hours)),batch_id,age_n,
-  CASE WHEN age_n<25 THEN '18-24' WHEN age_n<35 THEN '25-34' WHEN age_n<45 THEN '35-44' ELSE '45+' END,
+SELECT DISTINCT ON (etl.gym_workout_key(age,gender,weight_kg,height_m,workout_type,calories_burned,session_duration_hours))
+  etl.gym_workout_key(age,gender,weight_kg,height_m,workout_type,calories_burned,session_duration_hours),batch_id,age_n,
+  dwh.age_band(age_n),
   coalesce(nullif(btrim(gender),''),'Unknown'),weight_n,height_n,bmi_n,
-  CASE WHEN bmi_n<18.5 THEN 'Underweight' WHEN bmi_n<25 THEN 'Normal' WHEN bmi_n<30 THEN 'Overweight' ELSE 'Obese' END,
+  dwh.bmi_category(bmi_n::numeric(5,2)),
   max_n,avg_n,rest_n,round(duration_n*60,2),calories_n,coalesce(nullif(btrim(workout_type),''),'Unknown'),
   coalesce(nullif(btrim(experience_level),''),'Unknown'),source_file
 FROM parsed WHERE calories_n BETWEEN 0 AND 999999.99 AND age_n BETWEEN 10 AND 120 AND max_n BETWEEN 30 AND 230
   AND avg_n BETWEEN 30 AND 220 AND rest_n BETWEEN 25 AND 150 AND duration_n BETWEEN .01 AND 166.6665 AND weight_n BETWEEN .01 AND 9999.99 AND height_n BETWEEN .01 AND 99.99 AND bmi_n BETWEEN .01 AND 999.99
-ORDER BY md5(concat_ws('|',age,gender,weight_kg,height_m,workout_type,calories_burned,session_duration_hours)),stage_id
+ORDER BY etl.gym_workout_key(age,gender,weight_kg,height_m,workout_type,calories_burned,session_duration_hours),stage_id
 ON CONFLICT(natural_key) DO NOTHING;
 
 DELETE FROM etl.etl_reconciliation WHERE batch_id = '${BATCH_ID}'::bigint

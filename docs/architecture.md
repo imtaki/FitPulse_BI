@@ -55,7 +55,7 @@ flowchart LR
 
 ### Batch-modell és publikálás
 - Minden master job (`J90`) futtatás egyedi `batch_id`-t kap.
-- A ténytáblák és a riportnézetek csak a `published = true` állapotú, sikeresen validált `batch_id` adatait teszik láthatóvá.
+- A ténytáblák megőrzik a batch-pillanatképeket. Az üzleti riportnézetek a legújabb sikeres és publikált batchet jelenítik meg. Az ETL-monitorozás a futtatási kísérleteket külön mutatja. Az M3 részleteit az [adattárház útmutatója](warehouse.md) rögzíti.
 - Kritikus adatminőségi hiba esetén a batch `failed` állapotban marad, az utolsó jó (`published`) batch érintetlen marad.
 
 ### Biztonsági határok

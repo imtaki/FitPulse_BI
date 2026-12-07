@@ -58,14 +58,17 @@ case "$(basename "$JOB_FILE")" in
     record_stage "$status"
     exit "$status"
     ;;
-  J06_*|J07_*|J08_*)
+  J06_*|J07_*|J08_*|J09_*|J10_*)
+    batch=
     for argument in "$@"; do
-      if [[ "$argument" == -param:BATCH_ID=* && "${argument#*=}" =~ ^[1-9][0-9]{0,17}$ ]]; then
-        exec "$KITCHEN_BIN" -file="$JOB_FILE" -level=Basic -logfile="$LOG_FILE" "$@"
+      [[ "$argument" == -param:BATCH_ID=* ]] || continue
+      if [[ -n "$batch" || ! "${argument#*=}" =~ ^[1-9][0-9]{0,17}$ ]]; then
+        echo "Provide exactly one positive -param:BATCH_ID" >&2
+        exit 2
       fi
+      batch="${argument#*=}"
     done
-    echo "A positive -param:BATCH_ID is required" >&2
-    exit 2
+    [[ -n "$batch" ]] || { echo "A positive -param:BATCH_ID is required" >&2; exit 2; }
     ;;
 esac
 

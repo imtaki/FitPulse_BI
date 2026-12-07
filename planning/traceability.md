@@ -19,13 +19,13 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | Gyakorlatkatalógus stage és normalizálás | FP-023, FP-027 | `J03`, `J08`, `sql/migrations/003..004`, `sql/etl/raw_cleaning.sql` | Folyamatban (XML és SQL kész) |
 | Parametrizált, lapozó és hibakezelő élelmiszer-API | FP-024 | `J04`, `T04`, Mongo audit | Folyamatban (XML kész) |
 | MongoDB → raw nutriciós lapítás | FP-028 | `J05`, `T05`, `raw.food_nutrition` | Folyamatban (XML és tábla kész) |
-| Dátum és konformált demográfiai dimenziók | FP-030 | Dimenzió-SQL/PDI és határeset-tesztek | Tervezett |
-| Fitbit SCD Type 2 profiltörténet | FP-031 | J09, nemátfedő intervallumok és point-in-time bizonyíték | Tervezett |
-| Workout/exercise/food/model dimenziók | FP-032 | J09 és stabil kulcsú dimenziótesztek | Tervezett |
-| Workout tény | FP-033 | J10, FK- és idempotenciatesztek | Tervezett |
-| Aktivitás, alvás, pulzus és súly tények | FP-034 | J10, user/date grain és SCD2-ellenőrzések | Tervezett |
-| Független nutriciós és aktivitási profilok | FP-035 | Snapshot tény, coverage és korlátozást rögzítő view-k | Tervezett |
-| Indexelt, read-only riportszerződések | FP-036 | `sql/reporting/`, permission- és query-plan bizonyíték | Tervezett |
+| Dátum és konformált demográfiai dimenziók | FP-030 | `sql/migrations/006_dwh_dimensions.sql`, J09 | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
+| Fitbit SCD Type 2 profiltörténet | FP-031 | J09, `dwh.dim_user_profile_scd` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
+| Workout/exercise/food/model dimenziók | FP-032 | `sql/migrations/006_dwh_dimensions.sql`, J09 | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
+| Workout tény | FP-033 | J10, `dwh.fact_workout` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
+| Aktivitás, alvás, pulzus és súly tények | FP-034 | J10, Fitbit-ténytáblák és egyeztetés | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
+| Független nutriciós és aktivitási profilok | FP-035 | J10, `reporting.nutrient_profile`, `reporting.activity_profile` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
+| Indexelt, read-only riportszerződések | FP-036 | `sql/migrations/008_reporting.sql` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
 | J90 mesterjob és kontrollált paraméterek | FP-040 | `pdi/jobs/`, run metadata és failure-path napló | Tervezett |
 | Adatminőségi kapu és utolsó jó batch védelme | FP-041 | J12, `etl_log`, negatív publikációs teszt | Tervezett |
 | Végigvezethető lineage, egyeztetés és idempotencia | FP-042 | Reconciliation SQL és kétszeri futtatás bizonyítéka | Tervezett |

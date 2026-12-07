@@ -2,7 +2,7 @@
 
 A FitPulse BI a BME VIK Üzleti Intelligencia (2026 ősz) tárgy házi feladata. A rendszer edzés-, napi aktivitás-, alvás-, testösszetétel-, gyakorlatkatalógus- és élelmiszer-összetételi adatok integrálásával támogatja az elemzéseket és az adatvezérelt következtetéseket.
 
-> **Aktuális állapot:** az M0 Foundation mérföldkő repó- és GitHub-governance alapjai készülnek. A PostgreSQL/MongoDB/Grafana futtatási környezet, a PDI-jobok, a dashboardok és a Weka-modellek még nem képezik a jelenlegi implementáció részét; ezeket a manifestben szereplő függőségi sorrendben valósítjuk meg.
+> **Aktuális állapot:** a forrásbetöltés, az M3 adattárház és a publikált batchre szűrt SQL-riportnézetek elérhetők. A futtatási sorrendet, a riportok szerződését és az elfogadási teszteket az [adattárház útmutatója](docs/warehouse.md) tartalmazza.
 
 ## Célkitűzés
 
