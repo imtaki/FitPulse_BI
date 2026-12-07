@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J05_mongo_to_raw_nutrition</name>
+  <description>FP-028: Flatten MongoDB raw_food_responses into raw.food_nutrition</description>
+  <parameters>
+    <parameter>
+      <name>BATCH_ID</name>
+      <default_value>0</default_value>
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+      <xloc>80</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>T05_mongo_to_raw_nutrition</name>
+      <type>SHELL</type>
+      <filename>${Internal.Job.Filename.Directory}/../run_food.sh</filename>
+      <xloc>280</xloc>
+      <yloc>100</yloc>
+      <insertScript>N</insertScript>
+      <arguments>
+        <argument0>J05</argument0>
+        <argument1>${BATCH_ID}</argument1>
+      </arguments>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+      <xloc>480</xloc>
+      <yloc>100</yloc>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>T05_mongo_to_raw_nutrition</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>T05_mongo_to_raw_nutrition</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+</job>

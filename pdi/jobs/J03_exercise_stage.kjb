@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J03_exercise_stage</name>
+  <description>FP-023: Exercise catalog CSV to PostgreSQL stage</description>
+  <parameters>
+    <parameter>
+      <name>SOURCE_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>SOURCE_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>RUN_ID</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>BATCH_ID</name>
+      <default_value>0</default_value>
+    </parameter>
+    <parameter>
+      <name>USE_FIXTURES</name>
+      <default_value>true</default_value>
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+      <xloc>80</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>T03_exercise_stage</name>
+      <type>TRANS</type>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T03_exercise_stage.ktr</filename>
+      <xloc>260</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+      <xloc>440</xloc>
+      <yloc>100</yloc>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>T03_exercise_stage</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>T03_exercise_stage</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+</job>

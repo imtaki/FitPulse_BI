@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J04_food_api_mongo</name>
+  <description>FP-024: bounded, fixture-capable USDA search with retries and Mongo audit</description>
+  <parameters>
+    <parameter>
+      <name>BATCH_ID</name>
+      <default_value>0</default_value>
+    </parameter>
+    <parameter>
+      <name>RUN_ID</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FOOD_CATEGORY</name>
+      <default_value>Fruits</default_value>
+    </parameter>
+    <parameter>
+      <name>API_MAX_PAGES</name>
+      <default_value>2</default_value>
+    </parameter>
+    <parameter>
+      <name>USE_FIXTURES</name>
+      <default_value>true</default_value>
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+      <xloc>80</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>Page Loop</name>
+      <type>SHELL</type>
+      <filename>${Internal.Job.Filename.Directory}/../run_food.sh</filename>
+      <xloc>280</xloc>
+      <yloc>100</yloc>
+      <insertScript>N</insertScript>
+      <arguments>
+        <argument0>J04</argument0>
+        <argument1>${BATCH_ID}</argument1>
+        <argument2>${USE_FIXTURES}</argument2>
+        <argument3>${FOOD_CATEGORY}</argument3>
+        <argument4>${API_MAX_PAGES}</argument4>
+      </arguments>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+      <xloc>500</xloc>
+      <yloc>100</yloc>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Page Loop</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Page Loop</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+</job>

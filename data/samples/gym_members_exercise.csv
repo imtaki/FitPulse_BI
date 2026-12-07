@@ -1,0 +1,7 @@
+Age,Gender,Weight (kg),Height (m),Max_BPM,Avg_BPM,Resting_BPM,Session_Duration (hours),Calories_Burned,Workout_Type,Fat_Percentage,Water_Intake (liters),Workout_Frequency (days/week),Experience_Level,BMI
+28,Male,78.5,1.80,185,148,62,1.25,740,HIIT,16.5,2.8,4,2,24.23
+34,Female,62.0,1.65,176,138,65,1.00,490,Cardio,22.0,2.2,3,2,22.77
+45,,92.0,1.75,168,132,70,0.75,380,Strength,25.5,2.5,2,1,30.04
+25,Male,75.0,1.78,190,150,60,1.50,-120,HIIT,15.0,3.0,5,3,23.67
+30,Female,60.0,1.68,260,140,64,1.00,450,Yoga,21.0,2.0,3,2,21.26
+28,Male,78.5,1.80,185,148,62,1.25,740,HIIT,16.5,2.8,4,2,24.23

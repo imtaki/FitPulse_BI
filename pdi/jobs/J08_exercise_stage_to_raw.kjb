@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J08_exercise_stage_to_raw</name>
+  <description>FP-027 stage to raw</description>
+  <parameters>
+    <parameter>
+      <name>BATCH_ID</name>
+      <default_value>0</default_value>
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+    </entry>
+    <entry>
+      <name>Execute Exercise Raw SQL</name>
+      <type>SQL</type>
+      <sqlfromfile>T</sqlfromfile>
+      <sqlfilename>${Internal.Job.Filename.Directory}/../../sql/etl/J08_exercise_to_raw.sql</sqlfilename>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <connection>fitpulse_pg</connection>
+      <sendOneStatement>T</sendOneStatement>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Execute Exercise Raw SQL</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Execute Exercise Raw SQL</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
+</job>

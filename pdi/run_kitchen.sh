@@ -18,6 +18,24 @@ JOB_FILE="$1"
 shift
 [[ -f "$JOB_FILE" ]] || { echo "ERROR: Job file not found: $JOB_FILE" >&2; exit 1; }
 
+export POSTGRES_HOST="${POSTGRES_HOST:-localhost}" POSTGRES_PORT="${POSTGRES_PORT:-5432}"
+
+case "$(basename "$JOB_FILE")" in
+  J04_*|J05_*)
+    batch= fixtures=true category=Fruits max_pages=2
+    for argument in "$@"; do
+      case "$argument" in
+        -param:BATCH_ID=*) batch="${argument#*=}" ;;
+        -param:USE_FIXTURES=*) fixtures="${argument#*=}" ;;
+        -param:FOOD_CATEGORY=*) category="${argument#*=}" ;;
+        -param:API_MAX_PAGES=*) max_pages="${argument#*=}" ;;
+      esac
+    done
+    job="$(basename "$JOB_FILE")"
+    exec "$ROOT_DIR/pdi/run_food.sh" "${job:0:3}" "$batch" "$fixtures" "$category" "$max_pages"
+    ;;
+esac
+
 KITCHEN_BIN="${PDI_HOME:+${PDI_HOME}/kitchen.sh}"
 if [[ -z "$KITCHEN_BIN" || ! -x "$KITCHEN_BIN" ]]; then
   KITCHEN_BIN="$(command -v kitchen.sh || true)"
@@ -31,5 +49,24 @@ LOG_DIR="$ROOT_DIR/logs/pdi"
 mkdir -p "$LOG_DIR"
 RUN_ID="${FITPULSE_RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)}"
 LOG_FILE="$LOG_DIR/$(basename "$JOB_FILE" .kjb)_${RUN_ID}.log"
+
+case "$(basename "$JOB_FILE")" in
+  J01_*|J02_*|J03_*)
+    source "$ROOT_DIR/pdi/stage_parameters.sh" "$JOB_FILE" "$@"
+    status=0
+    "$KITCHEN_BIN" -file="$JOB_FILE" -level=Basic -logfile="$LOG_FILE" "${stage_args[@]}" || status=$?
+    record_stage "$status"
+    exit "$status"
+    ;;
+  J06_*|J07_*|J08_*)
+    for argument in "$@"; do
+      if [[ "$argument" == -param:BATCH_ID=* && "${argument#*=}" =~ ^[1-9][0-9]{0,17}$ ]]; then
+        exec "$KITCHEN_BIN" -file="$JOB_FILE" -level=Basic -logfile="$LOG_FILE" "$@"
+      fi
+    done
+    echo "A positive -param:BATCH_ID is required" >&2
+    exit 2
+    ;;
+esac
 
 exec "$KITCHEN_BIN" -file="$JOB_FILE" -level=Basic -logfile="$LOG_FILE" "$@"

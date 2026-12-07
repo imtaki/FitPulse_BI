@@ -13,12 +13,12 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | Eredeti API-JSON és request-lineage MongoDB-ben | FP-012 | `mongo/init/`, index- és jogosultsági tesztek | Folyamatban (`01_init_collections.js` létrehozva) |
 | Kitchen/Pan futtatás és külső konfiguráció | FP-013 | `pdi/`, runtime-wrapperek és smoke-naplók | Folyamatban (`run_kitchen.sh`, `run_pan.sh`, smoke XML-ek) |
 | Biztonságos operatóri belépési pont | FP-014, FP-043 | `fitpulse`, `scripts/`, hiba- és demónaplók | Folyamatban (`./fitpulse` létrehozva) |
-| Négy forrás, licencek, hashek és offline fixture-ök | FP-020 | Forrásleltár, `data/samples/`, akvizíciós dry-run | Tervezett |
-| Gym CSV stage és tisztítás | FP-021, FP-025 | J01/J06 PDI-artefaktumok, reject- és count-egyeztetés | Tervezett |
-| Kétidőszakos, inkrementális Fitbit-betöltés | FP-022, FP-026 | J02/J07, watermark- és átfedéstesztek | Tervezett |
-| Gyakorlatkatalógus stage és normalizálás | FP-023, FP-027 | J03/J08, mapping- és lineage-bizonyíték | Tervezett |
-| Parametrizált, lapozó és hibakezelő élelmiszer-API | FP-024 | J04, Mongo audit, retry/paginációs tesztek | Tervezett |
-| MongoDB → raw nutriciós lapítás | FP-028 | J05, dokumentum–sor egyeztetés | Tervezett |
+| Négy forrás, licencek, hashek és offline fixture-ök | FP-020 | `docs/source-inventory.md`, `data/samples/`, `scripts/acquire_sources.sh` | Folyamatban (leltár, fixture-ök, dry-run kész) |
+| Gym CSV stage és tisztítás | FP-021, FP-025 | `J01`, `J06`, `sql/migrations/003..004`, `sql/etl/raw_cleaning.sql` | Folyamatban (XML és SQL kész) |
+| Kétidőszakos, inkrementális Fitbit-betöltés | FP-022, FP-026 | `J02`, `J07`, `sql/migrations/003..004`, `sql/etl/raw_cleaning.sql` | Folyamatban (XML és SQL kész) |
+| Gyakorlatkatalógus stage és normalizálás | FP-023, FP-027 | `J03`, `J08`, `sql/migrations/003..004`, `sql/etl/raw_cleaning.sql` | Folyamatban (XML és SQL kész) |
+| Parametrizált, lapozó és hibakezelő élelmiszer-API | FP-024 | `J04`, `T04`, Mongo audit | Folyamatban (XML kész) |
+| MongoDB → raw nutriciós lapítás | FP-028 | `J05`, `T05`, `raw.food_nutrition` | Folyamatban (XML és tábla kész) |
 | Dátum és konformált demográfiai dimenziók | FP-030 | Dimenzió-SQL/PDI és határeset-tesztek | Tervezett |
 | Fitbit SCD Type 2 profiltörténet | FP-031 | J09, nemátfedő intervallumok és point-in-time bizonyíték | Tervezett |
 | Workout/exercise/food/model dimenziók | FP-032 | J09 és stabil kulcsú dimenziótesztek | Tervezett |

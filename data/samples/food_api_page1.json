@@ -1,0 +1,17 @@
+{
+  "totalHits": 2,
+  "currentPage": 1,
+  "totalPages": 2,
+  "foods": [
+    {
+      "fdcId": 171705,
+      "description": "Avocados, raw, all commercial varieties",
+      "foodCategory": "Fruits and Fruit Juices",
+      "foodNutrients": [
+        { "nutrientName": "Energy", "unitName": "KCAL", "value": 160.0 },
+        { "nutrientName": "Protein", "unitName": "G", "value": 2.0 },
+        { "nutrientName": "Total lipid (fat)", "unitName": "G", "value": 14.66 }
+      ]
+    }
+  ]
+}
