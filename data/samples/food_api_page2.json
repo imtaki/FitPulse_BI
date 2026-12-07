@@ -1,0 +1,28 @@
+{
+  "totalHits": 2,
+  "currentPage": 2,
+  "totalPages": 2,
+  "foods": [
+    {
+      "fdcId": 171077,
+      "description": "Chicken, broilers or fryers, breast, meat only, raw",
+      "foodCategory": "Poultry Products",
+      "foodNutrients": [
+        {
+          "nutrientName": "Energy",
+          "unitName": "KCAL",
+          "value": 120.0
+        },
+        {
+          "nutrientName": "Protein",
+          "unitName": "G",
+          "value": 22.5
+        },
+        {
+          "nutrientName": "Fiber",
+          "unitName": "G"
+        }
+      ]
+    }
+  ]
+}

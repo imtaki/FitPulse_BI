@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J02_fitbit_stage</name>
+  <description>FP-022: load activity, sleep, heart rate and weight from selected period</description>
+  <parameters>
+    <parameter>
+      <name>FITBIT_DAILY_ACTIVITY_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_SLEEP_DAY_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_HEARTRATE_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_WEIGHT_LOG_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>SOURCE_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>RUN_ID</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>BATCH_ID</name>
+      <default_value>0</default_value>
+    </parameter>
+    <parameter>
+      <name>SOURCE_PERIOD</name>
+      <default_value>period1</default_value>
+    </parameter>
+    <parameter>
+      <name>USE_FIXTURES</name>
+      <default_value>true</default_value>
+    </parameter>
+    <parameter>
+      <name>FITBIT_DAILY_ACTIVITY_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_SLEEP_DAY_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_HEARTRATE_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_WEIGHT_LOG_SHA256</name>
+      <default_value />
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+      <xloc>80</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>T02_fitbit_daily_activity</name>
+      <type>TRANS</type>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_daily_activity.ktr</filename>
+      <xloc>260</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>T02_fitbit_sleep_day</name>
+      <type>TRANS</type>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_sleep_day.ktr</filename>
+      <xloc>260</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>T02_fitbit_heartrate</name>
+      <type>TRANS</type>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_heartrate.ktr</filename>
+      <xloc>260</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>T02_fitbit_weight_log</name>
+      <type>TRANS</type>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_weight_log.ktr</filename>
+      <xloc>260</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+      <xloc>480</xloc>
+      <yloc>100</yloc>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>T02_fitbit_daily_activity</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>T02_fitbit_daily_activity</from>
+      <to>T02_fitbit_sleep_day</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>T02_fitbit_sleep_day</from>
+      <to>T02_fitbit_heartrate</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>T02_fitbit_heartrate</from>
+      <to>T02_fitbit_weight_log</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>T02_fitbit_weight_log</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+</job>

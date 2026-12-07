@@ -6,6 +6,10 @@ on:
     paths:
       - "sql/**"
       - "compose.yaml"
+      - "pdi/**"
+      - "mongo/**"
+      - "scripts/tests/**"
+      - "data/samples/**"
       - ".github/workflows/integration.yml"
 
 permissions:
@@ -30,21 +34,18 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v4
-      - name: Detect the SQL smoke harness
-        id: sql
-        run: |
-          if compgen -G "sql/migrations/*.sql" >/dev/null && [[ -f sql/tests/smoke.sql ]]; then
-            echo "available=true" >>"$GITHUB_OUTPUT"
-          else
-            echo "available=false" >>"$GITHUB_OUTPUT"
-            echo "::notice::SQL migrations and smoke.sql are not implemented yet; skipping the PostgreSQL harness."
-          fi
-      - name: Apply migrations and run SQL checks
-        if: steps.sql.outputs.available == 'true'
+      - name: Apply migrations on PostgreSQL 16
         env:
           PGPASSWORD: fitpulse_ci
         run: |
           for migration in sql/migrations/*.sql; do
             psql -h localhost -U fitpulse -d fitpulse -v ON_ERROR_STOP=1 -f "$migration"
           done
-          psql -h localhost -U fitpulse -d fitpulse -v ON_ERROR_STOP=1 -f sql/tests/smoke.sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check SQL behavior with isolated source fixtures
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fitpulse-sql" --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.2
+          export PGLITE_MODULE="$RUNNER_TEMP/fitpulse-sql/node_modules/@electric-sql/pglite/dist/index.js"
+          python3 -m unittest discover -s scripts/tests -p test_etl_sql.py -v
