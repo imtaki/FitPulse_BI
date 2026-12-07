@@ -1,6 +1,16 @@
 # FitPulse BI – műszaki és munkafázis-átadás
 
-## Emberi állapot
+## M4 üzemeltetés átadása
+
+- A J90 sorrendje, a J12 publikálási kapu, a cron és a demó az [üzemeltetési útmutatóban](docs/operations.md) szerepelnek. Az automatikus elfogadási forgatókönyv a fixture indulást, a negatív publikálást, az újrafuttatást és az átfedő futtatások zárolását ellenőrzi.
+- Az ML-visszatöltő és a predikciós táblák az FP-054 feladatai.
+
+## M3 adattárház átadása
+
+- Az FP-030–FP-036 SQL-implementációja, a J09/J10 jobdefiníció és a szintetikus elfogadási tesztek elkészültek. A futtatási sorrend és a riportnézetek szerződése az [adattárház útmutatójában](docs/warehouse.md) található.
+- A 26 helyi teszt és a PostgreSQL 16.16 elfogadási forgatókönyv eredménye a [tesztjegyzőkönyvben](docs/evidence/FP-030-036.md) szerepel. A teljes Pentaho- és forrásfuttatás ellenőrzése nyitott.
+
+## M0 munkafázis átadása
 
 | Mező | Aktuális érték |
 | --- | --- |
@@ -60,7 +70,7 @@ bash -n scripts/*.sh scripts/github/*.sh
 ./scripts/github/render_management.sh --apply
 ```
 
-A `fitpulse` indító, ETL-, teszt- és demóparancsok az FP-014/FP-043 issue-kban készülnek el; jelenleg nem futtathatók.
+A helyi telepítéshez futtasd a `./fitpulse demo` parancsot. A parancsok részletes listáját a `./fitpulse --help` adja.
 
 ## Hitelesítés és adatok
 

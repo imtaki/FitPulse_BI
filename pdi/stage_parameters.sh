@@ -15,7 +15,7 @@ done
 [[ "$fixtures" == true || "$fixtures" == false ]] || { echo "Invalid USE_FIXTURES" >&2; exit 2; }
 export PGHOST="${POSTGRES_HOST:-localhost}" PGPORT="${POSTGRES_PORT:-5432}"
 export PGDATABASE="${POSTGRES_DB:-fitpulse}" PGUSER="${POSTGRES_USER:-fitpulse}" PGPASSWORD="${POSTGRES_PASSWORD:-}"
-psql_run=(psql -XAt -v ON_ERROR_STOP=1)
+psql_run=("$ROOT_DIR/pdi/psql.sh" -XAt -v ON_ERROR_STOP=1)
 run_id="$("${psql_run[@]}" -c "SELECT run_id FROM etl.etl_batch WHERE batch_id = $batch")"
 [[ -n "$run_id" ]] || { echo "Unknown batch $batch" >&2; exit 2; }
 stage_args=("-param:BATCH_ID=$batch" "-param:RUN_ID=$run_id" "-param:USE_FIXTURES=$fixtures")
@@ -99,6 +99,7 @@ fi
 
 # Reset only the current batch and period before replaying a stage job.
 for table in "${stage_tables[@]}"; do
+  [[ "${FITPULSE_MANAGED:-}" != 1 ]] || break
   filter="batch_id = $batch"
   [[ "$stage_period" == "" ]] || filter="$filter AND source_period = '$stage_period'"
   "${psql_run[@]}" -c "DELETE FROM stage.$table WHERE $filter" >/dev/null
@@ -122,14 +123,15 @@ record_stage() {
     [[ "$job_status" == 0 ]] || status=failed
     "${psql_run[@]}" -v batch="$batch" -v run="$run_id" -v source="${stage_tables[i]}" \
       -v period="$stage_period" -v path="${stage_files[i]}" -v hash="${stage_hashes[i]}" \
-      -v expected="${stage_counts[i]}" -v actual="$count" -v status="$status" <<'SQL' >/dev/null
+      -v expected="${stage_counts[i]}" -v actual="$count" -v status="$status" \
+      -v managed="${FITPULSE_MANAGED:-0}" <<'SQL' >/dev/null
 INSERT INTO etl.source_file (batch_id,run_id,source_name,source_period,source_path,content_hash,source_rows,staged_rows,status)
 VALUES (:batch, :'run', :'source', :'period', :'path', :'hash', :expected, :actual, :'status')
 ON CONFLICT (batch_id,source_name,source_period,source_path,content_hash)
 DO UPDATE SET source_rows=EXCLUDED.source_rows, staged_rows=EXCLUDED.staged_rows, status=EXCLUDED.status;
 INSERT INTO etl.etl_watermark (source_name,watermark_key,watermark_value,batch_id)
 SELECT :'source', :'period', :'hash', :batch
-WHERE :'period' <> '' AND :'status' = 'loaded'
+WHERE :'period' <> '' AND :'status' = 'loaded' AND :managed = 0
 ON CONFLICT (source_name,watermark_key) DO UPDATE SET watermark_value=EXCLUDED.watermark_value,
   batch_id=EXCLUDED.batch_id,updated_at=now()
 WHERE etl.etl_watermark.batch_id <= EXCLUDED.batch_id;
