@@ -145,7 +145,7 @@ SELECT batch_id, source_name, source_count, stage_count, raw_count, dwh_count, r
 FROM etl.etl_reconciliation;
 
 CREATE OR REPLACE VIEW reporting.etl_log AS
-SELECT batch_id, job_name, transformation_name, level, message, logged_at
+SELECT batch_id, job_name, transformation_name, level, message, logged_at, details_json
 FROM etl.etl_log;
 
 CREATE OR REPLACE VIEW reporting.etl_watermark AS

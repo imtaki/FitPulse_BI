@@ -7,7 +7,7 @@ A migrációkat növekvő számsorrendben kell alkalmazni. A [forrásbetöltés]
 ./fitpulse etl pdi/jobs/J10_facts.kjb -param:BATCH_ID="$BATCH_ID"
 ```
 
-A J09 és J10 az adott futó batchre megismételhető. A J10 újraépíti ennek a batchnek a tényeit a már elkészült nyers adatokból és dimenziókból. A Gym és a Fitbit pillanatképe tartalmazza az adott futásig elfogadott nyers adatokat a természetes kulcsonkénti nyertes rekorddal. A Fitbit batchenkénti profilintervallumai megőrzik az akkori értelmezést. Az USDA-pillanatkép a batchben rögzített API-lapokat tartalmazza. A korábbi nyers élelmiszerek visszatöltésénél a migráció a megőrzött API-lap lekérési idejét használja, ennek hiányában a nyers betöltés idejét. A publikálás a későbbi J12 feladata (FP-041).
+A J09 és J10 az adott futó batchre megismételhető. A J10 újraépíti ennek a batchnek a tényeit a már elkészült nyers adatokból és dimenziókból. A Gym és a Fitbit pillanatképe tartalmazza az adott futásig elfogadott nyers adatokat a természetes kulcsonkénti nyertes rekorddal. A Fitbit batchenkénti profilintervallumai megőrzik az akkori értelmezést. Az USDA-pillanatkép a batchben rögzített API-lapokat tartalmazza. A korábbi nyers élelmiszerek visszatöltésénél a migráció a megőrzött API-lap lekérési idejét használja, ennek hiányában a nyers betöltés idejét. A publikálás a J90-be épített [J12 minőségi kapu](operations.md) feladata.
 
 ## Dimenziók és idő
 

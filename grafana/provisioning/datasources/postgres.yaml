@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: FitPulse
+    uid: fitpulse-postgres
+    type: postgres
+    url: postgres:5432
+    user: fitpulse_grafana
+    secureJsonData:
+      password: $FITPULSE_GRAFANA_DB_PASSWORD
+    jsonData:
+      database: $FITPULSE_GRAFANA_DB
+      sslmode: disable
+      postgresVersion: 1600
+    isDefault: true
+    editable: false

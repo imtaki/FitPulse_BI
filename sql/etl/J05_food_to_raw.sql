@@ -19,7 +19,7 @@ WITH pages AS (
 ), foods AS (
   SELECT DISTINCT ON (request_hash, fdc_id) *
   FROM parsed
-  WHERE fdc_id > 0 AND fdc_id = trunc(fdc_id)
+  WHERE fdc_id BETWEEN 1 AND 9223372036854775807 AND fdc_id = trunc(fdc_id)
   ORDER BY request_hash, fdc_id, food_position
 ), items AS (
   INSERT INTO raw.food_snapshot_item

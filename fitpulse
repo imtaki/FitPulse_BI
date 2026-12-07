@@ -12,7 +12,9 @@ Commands:
   down        Stop services without removing persistent volumes
   status      Show service health and container status
   test        Run offline repository validation and unit tests
-  etl <job>   Run a PDI job (.kjb) via pdi/run_kitchen.sh
+  etl         Run J90 (defaults to --mode fixture), or supply a .kjb job path
+  demo        Start services, migrate, run J90 and check the published demo
+  cron        Print the cron entry with --dry-run, or run the scheduled J90
   reset       Stop services and remove volumes (requires --confirm-destructive)
 
 Exit codes:
@@ -39,10 +41,6 @@ require_compose_prereqs() {
     echo "ERROR: compose.yaml not found in $ROOT_DIR." >&2
     exit 1
   }
-  if [[ ! -f "$ROOT_DIR/.env" ]]; then
-    echo "ERROR: .env file not found. Copy .env.example to .env and set local values first." >&2
-    exit 1
-  fi
 }
 
 cmd="${1:-}"
@@ -69,11 +67,23 @@ case "$cmd" in
     require_cmd python3
     python3 "$ROOT_DIR/scripts/validate.py"
     python3 -m unittest discover -s "$ROOT_DIR/scripts/tests" -v
-    bash -n "$ROOT_DIR/fitpulse" "$ROOT_DIR/pdi/run_kitchen.sh" "$ROOT_DIR/pdi/run_pan.sh" "$ROOT_DIR"/scripts/github/*.sh
+    for script in "$ROOT_DIR/fitpulse" "$ROOT_DIR"/pdi/*.sh "$ROOT_DIR"/scripts/*.sh "$ROOT_DIR"/scripts/github/*.sh; do
+      bash -n "$script"
+    done
     ;;
   etl)
-    [[ $# -ge 1 ]] || { echo "ERROR: 'etl' requires a .kjb job path." >&2; exit 2; }
-    exec "$ROOT_DIR/pdi/run_kitchen.sh" "$@"
+    if [[ "${1:-}" == *.kjb ]]; then
+      exec "$ROOT_DIR/pdi/run_kitchen.sh" "$@"
+    fi
+    require_cmd python3
+    if [[ "${FITPULSE_DB_BACKEND:-compose}" == compose ]]; then
+      require_compose_prereqs
+    fi
+    export FITPULSE_DB_BACKEND="${FITPULSE_DB_BACKEND:-compose}"
+    exec python3 "$ROOT_DIR/pdi/run_master.py" "$@"
+    ;;
+  demo|cron)
+    exec "$ROOT_DIR/scripts/operations.sh" "$cmd" "$@"
     ;;
   reset)
     if [[ "${1:-}" != "--confirm-destructive" ]]; then

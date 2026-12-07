@@ -36,6 +36,17 @@ case "$(basename "$JOB_FILE")" in
     ;;
 esac
 
+# J90 streams validated CSVs into the same landing tables without a desktop PDI installation.
+case "$(basename "$JOB_FILE")" in
+  J01_*|J02_*|J03_*)
+    if [[ "${FITPULSE_MANAGED:-}" == 1 ]]; then
+      source "$ROOT_DIR/pdi/stage_parameters.sh" "$JOB_FILE" "$@"
+      source "$ROOT_DIR/pdi/copy_stage.sh"
+      exit
+    fi
+    ;;
+esac
+
 KITCHEN_BIN="${PDI_HOME:+${PDI_HOME}/kitchen.sh}"
 if [[ -z "$KITCHEN_BIN" || ! -x "$KITCHEN_BIN" ]]; then
   KITCHEN_BIN="$(command -v kitchen.sh || true)"

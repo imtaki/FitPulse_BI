@@ -53,6 +53,10 @@ A GitHub-szinkronizációhoz továbbá:
 
 A Docker Desktop, a PDI/Java és a Weka pontos, rögzített verzióját az FP-004 verzi a működő toolchain ellenőrzése után.
 
+## Helyi demó
+
+A PostgreSQL, MongoDB és Grafana indításához, a migrációkhoz és a fixture betöltéséhez futtasd a `./fitpulse demo` parancsot. A paramétereket, az ütemezést és a helyreállítást a [J90 üzemeltetési útmutató](docs/operations.md) írja le.
+
 ## Ellenőrzés
 
 ```bash

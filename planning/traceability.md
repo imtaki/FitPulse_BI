@@ -26,10 +26,10 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | Aktivitás, alvás, pulzus és súly tények | FP-034 | J10, Fitbit-ténytáblák és egyeztetés | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
 | Független nutriciós és aktivitási profilok | FP-035 | J10, `reporting.nutrient_profile`, `reporting.activity_profile` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
 | Indexelt, read-only riportszerződések | FP-036 | `sql/migrations/008_reporting.sql` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
-| J90 mesterjob és kontrollált paraméterek | FP-040 | `pdi/jobs/`, run metadata és failure-path napló | Tervezett |
-| Adatminőségi kapu és utolsó jó batch védelme | FP-041 | J12, `etl_log`, negatív publikációs teszt | Tervezett |
-| Végigvezethető lineage, egyeztetés és idempotencia | FP-042 | Reconciliation SQL és kétszeri futtatás bizonyítéka | Tervezett |
-| Cron és egyparancsos demó | FP-043 | Scheduler-konfiguráció és cold-start napló | Tervezett |
+| J90 mesterjob és kontrollált paraméterek | FP-040 | `pdi/run_master.py`, futtatási metaadatok és újraindítás | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
+| Adatminőségi kapu és utolsó jó batch védelme | FP-041 | J12, `etl_log`, negatív publikációs teszt | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
+| Végigvezethető lineage, egyeztetés és idempotencia | FP-042 | J12 egyeztetés és `sql/quality/lineage.sql` | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
+| Cron és egyparancsos demó | FP-043 | `./fitpulse cron --dry-run` és `./fitpulse demo` | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
 | Szivárgásmentes Weka-adat és rögzített split | FP-050 | Feature dictionary, split manifest és adathash | Tervezett |
 | Kalóriaregresszió baseline-nal | FP-051 | Valós Weka-kimenet, RMSE/MAE és reziduumok | Tervezett |
 | Edzettségiosztályozás osztálytudatos értékeléssel | FP-052 | Valós Weka-kimenet és konfúziós mátrix | Tervezett |

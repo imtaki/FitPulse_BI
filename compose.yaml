@@ -6,6 +6,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-fitpulse}
       POSTGRES_USER: ${POSTGRES_USER:-fitpulse}
+      FITPULSE_GRAFANA_DB_PASSWORD: ${FITPULSE_GRAFANA_DB_PASSWORD:-fitpulse-local-reporting}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-use}
     ports:
       - "127.0.0.1:5432:5432"
@@ -31,6 +32,7 @@ services:
       - "127.0.0.1:27017:27017"
     volumes:
       - fitpulse_mongodata:/data/db
+      - ./mongo:/fitpulse-mongo:ro
     networks:
       - fitpulse_net
     healthcheck:
@@ -48,12 +50,16 @@ services:
       postgres:
         condition: service_healthy
     environment:
+      FITPULSE_GRAFANA_DB: ${POSTGRES_DB:-fitpulse}
+      FITPULSE_GRAFANA_DB_PASSWORD: ${FITPULSE_GRAFANA_DB_PASSWORD:-fitpulse-local-reporting}
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-for-local-use}
     ports:
       - "127.0.0.1:3000:3000"
     volumes:
       - fitpulse_grafanadata:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/fitpulse/dashboards:ro
     networks:
       - fitpulse_net
     healthcheck:

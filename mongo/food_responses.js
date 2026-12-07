@@ -32,5 +32,6 @@ if (env.FITPULSE_FOOD_EXPORT === '1') {
     http_status: status, valid, fetched_at: new Date(), response_json: status === 200 ? body : null,
   }, { upsert: true });
   if (!valid) quit(1);
-  print(payload.foods.length > 0 && page < payload.totalPages ? 'yes' : 'no');
+  const more = payload.foods.length > 0 && page < payload.totalPages ? 'yes' : 'no';
+  print([more, payload.foods.length, hash].join(' '));
 }

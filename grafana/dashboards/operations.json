@@ -1,0 +1,35 @@
+{
+  "title": "FitPulse Operations",
+  "uid": "fitpulse-operations",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Published batch",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 5},
+      "datasource": {"type": "postgres", "uid": "fitpulse-postgres"},
+      "targets": [{"refId": "A", "format": "table", "rawQuery": true,
+        "rawSql": "SELECT * FROM reporting.kpi"}]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "ETL runs",
+      "gridPos": {"x": 0, "y": 5, "w": 24, "h": 7},
+      "datasource": {"type": "postgres", "uid": "fitpulse-postgres"},
+      "targets": [{"refId": "A", "format": "table", "rawQuery": true,
+        "rawSql": "SELECT * FROM reporting.etl_run ORDER BY batch_id DESC LIMIT 20"}]
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Quality and reconciliation findings",
+      "gridPos": {"x": 0, "y": 12, "w": 24, "h": 9},
+      "datasource": {"type": "postgres", "uid": "fitpulse-postgres"},
+      "targets": [{"refId": "A", "format": "table", "rawQuery": true,
+        "rawSql": "SELECT batch_id, level, message, details_json->>'source' AS source, details_json->>'status' AS status, details_json->>'expected' AS expected, details_json->>'actual' AS actual FROM reporting.etl_log WHERE job_name = 'J12' AND level <> 'INFO' ORDER BY logged_at DESC LIMIT 50"}]
+    }
+  ]
+}
