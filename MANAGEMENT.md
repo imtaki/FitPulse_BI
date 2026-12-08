@@ -1,9 +1,13 @@
 # FitPulse BI – műszaki és munkafázis-átadás
 
+## M5 Weka-kiértékelés átadása
+
+- Az FP-050–FP-054 exportja, Weka-kiértékelése, anomáliavizsgálata és J11 visszatöltése elkészült. A [futtatási és értékelési szerződés](docs/ml.md) a partíciókat, a modellválasztást és a riportnézeteket is leírja.
+- A szintetikus batch Weka 3.8.6 és PostgreSQL 16 elfogadási eredményei az [M5 tesztjegyzőkönyvben](docs/evidence/FP-050-054.md) szerepelnek. Az élő forrású kiértékelés és a közvetlen Pentaho Kitchen-futtatás ellenőrzése nyitott.
+
 ## M4 üzemeltetés átadása
 
 - A J90 sorrendje, a J12 publikálási kapu, a cron és a demó az [üzemeltetési útmutatóban](docs/operations.md) szerepelnek. Az automatikus elfogadási forgatókönyv a fixture indulást, a negatív publikálást, az újrafuttatást és az átfedő futtatások zárolását ellenőrzi.
-- Az ML-visszatöltő és a predikciós táblák az FP-054 feladatai.
 
 ## M3 adattárház átadása
 
@@ -87,7 +91,7 @@ A helyi telepítéshez futtasd a `./fitpulse demo` parancsot. A parancsok részl
 | GitHub-publikáció | 47 issue szinkronizálva és hozzárendelve; projekttábla-jogosultság hiányzik |
 | Adatcsatorna és adattárház | Tervezett |
 | Grafana-dashboardok | Tervezett |
-| Weka-értékelés | Tervezett, metrika még nincs |
+| Weka-értékelés | [Szintetikus tesztmetrikák és J11-egyeztetés](docs/evidence/FP-050-054.md) |
 | Ötoldalas végleges dokumentum | Tervezett, FP-072 |
 | Élő demó | Tervezett, FP-073 |
 

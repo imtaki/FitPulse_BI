@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J11_ml</name>
+  <description>FP-054: validate, reconcile and publish Weka artifacts</description>
+  <parameters>
+    <parameter>
+      <name>ML_OUTPUT_DIR</name>
+      <default_value />
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+      <xloc>80</xloc>
+      <yloc>100</yloc>
+    </entry>
+    <entry>
+      <name>Load Weka Artifacts</name>
+      <type>SHELL</type>
+      <filename>${Internal.Job.Filename.Directory}/../run_ml_load.sh</filename>
+      <xloc>280</xloc>
+      <yloc>100</yloc>
+      <insertScript>N</insertScript>
+      <arguments>
+        <argument0>${ML_OUTPUT_DIR}</argument0>
+      </arguments>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+      <xloc>500</xloc>
+      <yloc>100</yloc>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Load Weka Artifacts</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Load Weka Artifacts</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+</job>

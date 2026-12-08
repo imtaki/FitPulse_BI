@@ -30,11 +30,11 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | Adatminőségi kapu és utolsó jó batch védelme | FP-041 | J12, `etl_log`, negatív publikációs teszt | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
 | Végigvezethető lineage, egyeztetés és idempotencia | FP-042 | J12 egyeztetés és `sql/quality/lineage.sql` | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
 | Cron és egyparancsos demó | FP-043 | `./fitpulse cron --dry-run` és `./fitpulse demo` | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
-| Szivárgásmentes Weka-adat és rögzített split | FP-050 | Feature dictionary, split manifest és adathash | Tervezett |
-| Kalóriaregresszió baseline-nal | FP-051 | Valós Weka-kimenet, RMSE/MAE és reziduumok | Tervezett |
-| Edzettségiosztályozás osztálytudatos értékeléssel | FP-052 | Valós Weka-kimenet és konfúziós mátrix | Tervezett |
-| Workout/pulzus anomáliajelzés | FP-053 | Szabály-/modellverzió, okkód és fixture-eredmények | Tervezett |
-| Modellek és anomáliák visszatöltése | FP-054 | J11, stabil kulcsok és reload-egyeztetés | Tervezett |
+| Szivárgásmentes Weka-adat és rögzített split | FP-050 | Feature dictionary, split manifest és adathash | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
+| Kalóriaregresszió baseline-nal | FP-051 | Valós Weka-kimenet, RMSE/MAE és reziduumok | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
+| Edzettségiosztályozás osztálytudatos értékeléssel | FP-052 | Valós Weka-kimenet és konfúziós mátrix | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
+| Workout/pulzus anomáliajelzés | FP-053 | Szabály-/modellverzió, okkód és fixture-eredmények | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
+| Modellek és anomáliák visszatöltése | FP-054 | J11, stabil kulcsok és reload-egyeztetés | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
 | Közös Grafana UX és automatikus provisioning | FP-060 | `grafana/provisioning/`, változó- és jogosultságtesztek | Tervezett |
 | Vezetői KPI-dashboard | FP-061 | Dashboard JSON és KPI-egyeztetés | Tervezett |
 | Edzésteljesítmény-riport | FP-062 | Szűrők, rendezés, drill-down és SQL-egyeztetés | Tervezett |

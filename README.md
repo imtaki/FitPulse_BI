@@ -32,7 +32,7 @@ A specifikáció jelentése nem módosítható implicit módon. A teljes 47 elem
 | --- | --- |
 | `planning/` | Issue-manifest, mérföldkövek, címkék és nyomon követhetőség |
 | `scripts/github/` | GitHub-szinkronizáció, audit és issue-életciklus |
-| `scripts/tests/` | Offline validációs tesztek |
+| `scripts/tests/` | Offline és integrációs elfogadási tesztek |
 | `docs/evidence/` | Tisztított, titkokat nem tartalmazó elfogadási bizonyítékok |
 | `docs/final/` | A későbbi, legfeljebb ötoldalas leadandó forrása |
 | `pdi/`, `sql/`, `mongo/`, `grafana/`, `ml/` | A későbbi platform- és funkcióissue-k célhelyei |
@@ -56,6 +56,8 @@ A Docker Desktop, a PDI/Java és a Weka pontos, rögzített verzióját az FP-00
 ## Helyi demó
 
 A PostgreSQL, MongoDB és Grafana indításához, a migrációkhoz és a fixture betöltéséhez futtasd a `./fitpulse demo` parancsot. A paramétereket, az ütemezést és a helyreállítást a [J90 üzemeltetési útmutató](docs/operations.md) írja le.
+
+Publikált batch Weka-kiértékeléséhez a `./fitpulse ml`, a kimenet visszatöltéséhez a `pdi/jobs/J11_ml.kjb` használható. A futtatási lépéseket, a jellemzőszótárt és a riportnézeteket az [ML-útmutató](docs/ml.md) tartalmazza.
 
 ## Ellenőrzés
 

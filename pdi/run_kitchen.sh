@@ -21,6 +21,14 @@ shift
 export POSTGRES_HOST="${POSTGRES_HOST:-localhost}" POSTGRES_PORT="${POSTGRES_PORT:-5432}"
 
 case "$(basename "$JOB_FILE")" in
+  J11_ml.kjb)
+    if [[ $# != 1 || "$1" != -param:ML_OUTPUT_DIR=* ]]; then
+      echo 'Provide exactly one -param:ML_OUTPUT_DIR=<Weka output directory>' >&2
+      exit 2
+    fi
+    export FITPULSE_DB_BACKEND="${FITPULSE_DB_BACKEND:-compose}"
+    exec "$ROOT_DIR/pdi/run_ml_load.sh" "${1#*=}"
+    ;;
   J04_*|J05_*)
     batch= fixtures=true category=Fruits max_pages=2
     for argument in "$@"; do
