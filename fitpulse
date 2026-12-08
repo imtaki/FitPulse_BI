@@ -14,6 +14,7 @@ Commands:
   test        Run offline repository validation and unit tests
   etl         Run J90 (defaults to --mode fixture), or supply a .kjb job path
   demo        Start services, migrate, run J90 and check the published demo
+  ml          Export a published batch and run the Weka evaluation
   cron        Print the cron entry with --dry-run, or run the scheduled J90
   reset       Stop services and remove volumes (requires --confirm-destructive)
 
@@ -67,7 +68,7 @@ case "$cmd" in
     require_cmd python3
     python3 "$ROOT_DIR/scripts/validate.py"
     python3 -m unittest discover -s "$ROOT_DIR/scripts/tests" -v
-    for script in "$ROOT_DIR/fitpulse" "$ROOT_DIR"/pdi/*.sh "$ROOT_DIR"/scripts/*.sh "$ROOT_DIR"/scripts/github/*.sh; do
+    for script in "$ROOT_DIR/fitpulse" "$ROOT_DIR"/pdi/*.sh "$ROOT_DIR"/ml/*.sh "$ROOT_DIR"/scripts/*.sh "$ROOT_DIR"/scripts/github/*.sh; do
       bash -n "$script"
     done
     ;;
@@ -84,6 +85,10 @@ case "$cmd" in
     ;;
   demo|cron)
     exec "$ROOT_DIR/scripts/operations.sh" "$cmd" "$@"
+    ;;
+  ml)
+    export FITPULSE_DB_BACKEND="${FITPULSE_DB_BACKEND:-compose}"
+    exec "$ROOT_DIR/ml/run.sh" "$@"
     ;;
   reset)
     if [[ "${1:-}" != "--confirm-destructive" ]]; then

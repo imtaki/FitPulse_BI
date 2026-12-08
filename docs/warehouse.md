@@ -17,7 +17,8 @@ A J09 és J10 az adott futó batchre megismételhető. A J10 újraépíti ennek 
 - A Fitbit-profil követett attribútumai a súly és a forrásban közölt BMI. Azonos, egymást követő értékek egy verziót alkotnak, a hiányzó BMI pedig ismeretlen marad. A Fitbit azonosító mindkét gyűjtési időszakban ugyanahhoz a forráspopulációhoz tartozik. A magasság, nem és kor Fitbit-lefedettsége hiányzik.
 - A profil érvényessége a `[valid_from, valid_to)` intervallum. A nyitott vég jelöli az aktuális verziót. A napi Fitbit-tények feloldási ideje az eseménynap kezdete UTC-ben, a súlyméréseké a mért időpont. Az első mérés előtti tények ismeretlen profilhoz tartoznak.
 - A Gym megfigyelései edzéstípust adnak meg. A gyakorlat csak konkrét nyers edzéskulcsra és dokumentált bizonyítékra rögzített `dwh.gym_exercise_mapping` bejegyzésből oldható fel. A kezdő leképezési készlet üres.
-- A `dim_food` dimenzió az FDC ID, a leírás és a kategória kombinációját verziózza. Az azonos leírás stabil kulcsot kap, a korábbi pillanatkép a korábbi leíró kulcsát őrzi. A későbbi Weka-betöltés a `dwh.register_model` függvénnyel kap vissza stabil kulcsot az algoritmus, konfiguráció, adathalmazhash, seed és verzió alapján, és a batch futtatását a `dwh.model_run` táblához kapcsolhatja.
+- A `dim_food` dimenzió az FDC ID, a leírás és a kategória kombinációját verziózza. Az azonos leírás stabil kulcsot kap, a korábbi pillanatkép a korábbi leíró kulcsát őrzi.
+- A J11 a `dwh.register_model` függvénnyel kap stabil kulcsot az algoritmus, a konfiguráció, az adathalmazhash, a seed és a verzió alapján. Az egyedi algoritmusfuttatást a `dwh.model_run` táblában rögzíti. A kiértékelési csomag szerződése az [ML-útmutatóban](ml.md) található.
 
 ## Riportnézetek
 
@@ -31,7 +32,7 @@ Az üzleti nézetek a legnagyobb sikeres és publikált batch-azonosítóra szű
 | `fitbit_weight`, `fitbit_profile` | Egy időbélyeges súlymérés, illetve egy érvényességi intervallum. A súly kg, a BMI kg/m². A mérés napi lépéssávja az azonos Fitbit-felhasználó és dátum aktivitássorán keresztül érhető el. |
 | `activity_profile` | Napi forrásidőszak és lépéssáv. A lépés és a kalória összege mellett elérhető a felhasználói napok és az alvással, illetve pulzussal lefedett napok száma. Az átlagos alvásidő csak a lefedett napokat átlagolja. |
 | `food_snapshot`, `nutrient_profile` | Egy étel tápanyagadata API-lap és mértékegység szerint, illetve ennek összesítése kategóriánként. A lefedettség számlálója a közölt mennyiséggel rendelkező ételek száma. A nevező a kategória összes étele az adott lapon. Az összeg és átlag a közölt mennyiségeket használja, beleértve a közölt nullát. Ha minden érték hiányzik, mindkét aggregátum `NULL`. |
-| `model_run` | Egy modellfuttatás a publikált batchben, verzióval és konfigurációval. A modellmetrikák a Weka-visszatöltéssel bővíthetők. |
+| `model_run` | Egy algoritmusfuttatás a publikált batchben, verzióval és konfigurációval. Az értékelési metrikákat a `reporting.ml_metric` tartalmazza. |
 | `etl_run`, `etl_reconciliation`, `etl_log`, `etl_watermark`, `etl_api_audit` | Futtatási állapot, egyeztetési számlálók és kizárási okok, naplóüzenetek, watermarkok és API-kérések. |
 
 A táplálkozási riport két önálló panelcsoportja a `food_snapshot` és `nutrient_profile` USDA-táblákat, illetve az `activity_profile` Fitbit-aggregátumokat használja. Az API élelmiszer-összetételt szolgáltat. Személyszintű fogyasztásra és okozati összefüggésre nincs megfigyelés.

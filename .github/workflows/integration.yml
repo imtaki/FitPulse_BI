@@ -10,6 +10,7 @@ on:
       - "sql/**"
       - "compose.yaml"
       - "pdi/**"
+      - "ml/**"
       - "mongo/**"
       - "scripts/tests/**"
       - "data/samples/**"
@@ -52,6 +53,26 @@ jobs:
           PGUSER: fitpulse
           PGPASSWORD: fitpulse_ci
         run: python3 -m unittest discover -s scripts/tests -p test_warehouse_sql.py -v
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Verify Weka and J11 acceptance
+        env:
+          FITPULSE_TEST_ML: "1"
+          FITPULSE_DB_BACKEND: native
+          PGHOST: localhost
+          PGUSER: fitpulse
+          PGDATABASE: fitpulse_ml
+          PGPASSWORD: fitpulse_ci
+        run: |
+          psql -d fitpulse -v ON_ERROR_STOP=1 -c 'CREATE DATABASE fitpulse_ml'
+          for migration in sql/migrations/*.sql; do
+            psql -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          mvn -B -f ml/pom.xml dependency:copy-dependencies -DoutputDirectory="$RUNNER_TEMP/fitpulse-weka"
+          export WEKA_CLASSPATH="$RUNNER_TEMP/fitpulse-weka/*"
+          python3 -m unittest discover -s scripts/tests -p test_ml.py -v
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
