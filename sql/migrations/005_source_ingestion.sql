@@ -13,14 +13,12 @@ CREATE TABLE IF NOT EXISTS etl.food_response_documents (
 CREATE OR REPLACE FUNCTION etl.fitbit_timestamp(value text) RETURNS timestamp
 LANGUAGE plpgsql IMMUTABLE STRICT AS $$
 DECLARE
-  input text := trim(value);
   parts text[];
   hour integer;
 BEGIN
-  IF input !~* '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}( [0-9]{1,2}:[0-9]{2}:[0-9]{2} (AM|PM))?$' THEN
-    RETURN NULL;
-  END IF;
-  parts := string_to_array(translate(input, '/:', '  '), ' ');
+  parts := regexp_match(trim(value),
+    '^([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})(?: ([0-9]{1,2}):([0-9]{2}):([0-9]{2}) (AM|PM))?$','i');
+  IF parts IS NULL THEN RETURN NULL; END IF;
   hour := coalesce(parts[4]::int, 12);
   IF hour NOT BETWEEN 1 AND 12 OR parts[5]::int > 59 OR parts[6]::int > 59 THEN
     RETURN NULL;
@@ -35,15 +33,13 @@ $$;
 
 CREATE OR REPLACE FUNCTION etl.source_number(value text) RETURNS numeric
 LANGUAGE sql IMMUTABLE STRICT AS $$
-  -- Fitbit exports floating-point measurements with up to 17 fractional digits.
-  SELECT CASE WHEN trim(value) ~ '^[+-]?[0-9]{1,12}([.][0-9]{1,17})?$'
+  SELECT CASE WHEN trim(value) ~ '^[+-]?[0-9]{1,12}([.][0-9]{1,12})?$'
               THEN trim(value)::numeric END
 $$;
 
 CREATE OR REPLACE FUNCTION etl.source_integer(value text) RETURNS integer
 LANGUAGE sql IMMUTABLE STRICT AS $$
-  SELECT CASE WHEN trim(value) ~ '^[+-]?[0-9]{1,10}$' THEN
-    CASE WHEN trim(value)::bigint BETWEEN -2147483648 AND 2147483647
-         THEN trim(value)::integer END
-  END
+  SELECT CASE WHEN trim(value) ~ '^[+-]?[0-9]{1,10}$'
+                   AND etl.source_number(value) BETWEEN -2147483648 AND 2147483647
+              THEN trim(value)::integer END
 $$;

@@ -23,8 +23,6 @@ stage_files=()
 stage_tables=()
 stage_hashes=()
 stage_counts=()
-source_root="${FITPULSE_SOURCE_DIR:-data/raw}"
-[[ "$source_root" == /* ]] || source_root="$ROOT_DIR/$source_root"
 
 register_source() {
   local key="$1" source="$2" sample="$3" table="$4" metadata hash count hash_key
@@ -39,12 +37,12 @@ register_source() {
 }
 case "$source_job" in
   J01_*)
-    file="$source_root/gym/gym_members_exercise_tracking.csv"
+    file="$ROOT_DIR/data/raw/gym/gym_members_exercise_tracking.csv"
     [[ "$fixtures" == false ]] || file="$ROOT_DIR/data/samples/gym_members_exercise.csv"
     register_source SOURCE_FILE "$file" gym_members_exercise.csv gym_workout_raw
     ;;
   J03_*)
-    file="$source_root/exercise/megaGymDataset.csv"
+    file="$ROOT_DIR/data/raw/exercise/megaGymDataset.csv"
     [[ "$fixtures" == false ]] || file="$ROOT_DIR/data/samples/exercise_catalog.csv"
     register_source SOURCE_FILE "$file" exercise_catalog.csv exercise_catalog_raw
     ;;
@@ -55,7 +53,7 @@ case "$source_job" in
       *) echo "Invalid SOURCE_PERIOD" >&2; exit 2 ;;
     esac
     stage_args+=("-param:SOURCE_PERIOD=$period")
-    directory="$source_root/fitbit/mturkfitbit_export_$range/Fitabase Data $range"
+    directory="$ROOT_DIR/data/raw/fitbit/mturkfitbit_export_$range/Fitabase Data $range"
     fitbit_source() {
       local entity="$1" filename="$2" sample="$3" table="$4" path="$directory/$2"
       [[ "$fixtures" == false ]] || path="$ROOT_DIR/data/samples/$sample"

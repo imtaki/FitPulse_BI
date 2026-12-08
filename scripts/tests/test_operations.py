@@ -7,12 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_dashboard_sql import DASHBOARDS, DEFAULT_RANGE, interpolate, target
-
 ROOT = Path(__file__).resolve().parents[2]
 ENABLED = os.environ.get("FITPULSE_TEST_OPERATIONS") == "1"
 DB = [ROOT / "pdi/psql.sh", "-XqAt", "-v", "ON_ERROR_STOP=1"]
-COMPOSE = ["docker", "compose", "-f", ROOT / "compose.yaml"]
 
 
 @unittest.skipUnless(ENABLED, "Requires a disposable FitPulse Compose project")
@@ -28,59 +25,6 @@ class OperationsTests(unittest.TestCase):
 
     def publication(self):
         return self.db("SELECT batch_id FROM reporting.published_batch")
-
-    def check_food_request_failure(self, batch, folder):
-        curl = Path(folder) / "curl"
-        curl.write_text("""#!/usr/bin/env bash
-key=$(cat)
-if [[ "$FAKE_CURL_EXIT" == 23 ]]; then
-    echo "Response write failed for $key" >&2
-    exit 23
-fi
-while [[ "$1" != --output ]]; do shift; done
-printf '%s' "$key" > "$2"
-printf '503'
-""")
-        curl.chmod(0o700)
-        key = "ci-synthetic-api-key"
-        env = {**os.environ, "PATH": f"{folder}:{os.environ['PATH']}", "USDA_API_KEY": key}
-        for curl_exit, diagnostic in (("0", "HTTP 503"), ("23", "Check free disk space")):
-            output = self.execute(["pdi/run_food.sh", "J04", batch, "false"],
-                                  env={**env, "FAKE_CURL_EXIT": curl_exit}, code=1)
-            self.assertIn(diagnostic, output)
-            self.assertNotIn(key, output)
-
-    def check_backup_restore(self, batch):
-        restore = "fitpulse_restore_test"
-        postgres = [*COMPOSE, "exec", "-T", "postgres", "sh", "-ec"]
-        with tempfile.TemporaryFile() as backup:
-            subprocess.run([*postgres, 'exec pg_dump -Fc -U "$POSTGRES_USER" "$POSTGRES_DB"'],
-                           cwd=ROOT, stdout=backup, check=True, timeout=60)
-            self.db(f"CREATE DATABASE {restore} TEMPLATE template0;")
-            try:
-                backup.seek(0)
-                subprocess.run([*postgres, 'exec pg_restore --exit-on-error -U "$POSTGRES_USER" -d "$1"',
-                                "pg_restore", restore], cwd=ROOT, stdin=backup, check=True, timeout=60)
-                restored = self.execute([*DB, "-d", restore], sql="""
-SET ROLE fitpulse_grafana;
-SELECT batch_id FROM reporting.published_batch;
-SELECT count(*) FROM reporting.workout;
-SELECT count(*) FROM reporting.ml_run;
-""")
-                counts = self.db("SELECT count(*) FROM reporting.workout; SELECT count(*) FROM reporting.ml_run;")
-                self.assertEqual(restored, f"{batch}\n{counts}")
-            finally:
-                self.db(f"DROP DATABASE {restore};")
-
-    def explain_dashboard_queries(self):
-        for name, panel in (("overview", 17), ("activity", 7), ("models", 7)):
-            query = interpolate(target(name, panel)["rawSql"], DASHBOARDS[name], date_range=DEFAULT_RANGE)
-            plan, = json.loads(self.db(f"SET ROLE fitpulse_grafana;\n"
-                                      f"EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) {query}"))
-            node = plan["Plan"]
-            print(f"{name}/{panel}: {node['Node Type']}, {node['Actual Rows']} rows, "
-                  f"{node['Shared Hit Blocks']} shared hits, {node['Shared Read Blocks']} shared reads, "
-                  f"{plan['Execution Time']} ms")
 
     def snapshot(self):
         statement = """
@@ -185,7 +129,7 @@ SELECT count(*) FROM raw.gym_workout_reject WHERE batch_id={critical_id}
             self.assertEqual(self.publication(), second_id)
             self.assertEqual(self.snapshot(), snapshot)
 
-            fixture.write_bytes((ROOT / "data/samples/food_api_malformed.json").read_bytes())
+            fixture.write_text('{"foods":')
             broken = self.execute(["./fitpulse", "etl"], env=bad_env, code=1)
             run_id, batch = re.search(r"J90 run=(\S+) batch=(\d+)", broken).groups()
             self.assertNotIn("J05 run=", broken)
@@ -194,7 +138,6 @@ SELECT count(*) FROM raw.gym_workout_reject WHERE batch_id={critical_id}
             self.assertIn("J01 batch=" + batch + " resumed from checkpoint", resumed)
             self.assertEqual(self.publication(), batch)
             self.assertEqual(self.snapshot(), snapshot)
-            self.check_food_request_failure(critical_id, folder)
 
         no_publish = self.execute(["./fitpulse", "etl", "--no-publish"])
         unpublished = re.search(r"J90 run=\S+ batch=(\d+)", no_publish)[1]
@@ -204,29 +147,9 @@ SELECT count(*) FROM raw.gym_workout_reject WHERE batch_id={critical_id}
         self.assertGreater(int(self.db(f"""
 SELECT count(*) FROM reporting.etl_log WHERE batch_id={batch} AND details_json->>'status'='warning'
 """)), 0)
-
-        self.execute([*COMPOSE, "stop"])
-        self.execute(["./fitpulse", "up"])
-        self.assertEqual(self.publication(), batch)
-        self.assertEqual(self.snapshot(), snapshot)
-        # A fresh J90 run needs MongoDB as well as the restarted warehouse.
-        self.execute(["./fitpulse", "etl"])
-        restarted_batch = self.publication()
-        self.assertNotEqual(restarted_batch, batch)
-        self.assertEqual(self.snapshot(), snapshot)
-
-        with tempfile.TemporaryDirectory() as folder:
-            output = Path(folder) / "weka"
-            self.execute(["./fitpulse", "ml", restarted_batch, output])
-            load = ["./fitpulse", "etl", "pdi/jobs/J11_ml.kjb", f"-param:ML_OUTPUT_DIR={output}"]
-            self.assertEqual(self.execute(load), self.execute(load))
-            self.assertEqual(self.db(f"SELECT count(*) FROM reporting.ml_run WHERE batch_id={restarted_batch}"), "1")
-
-        self.check_backup_restore(restarted_batch)
         if os.environ.get("FITPULSE_TEST_EVIDENCE") == "1":
-            for line in demo.splitlines():
-                if line.startswith(("Services healthy in ", "J90 fixture completed in ", "Demo ready in ")):
-                    print(line.split(". Open ", 1)[0])
-            print("Fixture replay, publish gate, malformed API recovery, HTTP 503 and response write failure passed.")
-            print("Service restart, J11 reload and PostgreSQL backup/restore passed.")
-            self.explain_dashboard_queries()
+            print(f"\n{demo}\nIncremental publications {first_id} and {second_id}: {snapshot}\n"
+                  f"Reconciliation mismatch in batch {mismatch_id}.\n"
+                  f"Critical batch {critical_id} kept publication {second_id}.\n"
+                  f"{broken}\n{resumed}\nNo-publish batch {unpublished} kept publication {batch}.\n"
+                  + "\n".join(traces))

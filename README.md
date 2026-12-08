@@ -1,8 +1,5 @@
 # FitPulse BI
 
-[![CI](https://github.com/imtaki/FitPulse_BI/actions/workflows/ci.yml/badge.svg)](https://github.com/imtaki/FitPulse_BI/actions/workflows/ci.yml)
-[![Offline integration](https://github.com/imtaki/FitPulse_BI/actions/workflows/integration.yml/badge.svg)](https://github.com/imtaki/FitPulse_BI/actions/workflows/integration.yml)
-
 A FitPulse BI a BME VIK Üzleti Intelligencia (2026 ősz) tárgy házi feladata. A rendszer edzés-, napi aktivitás-, alvás-, testösszetétel-, gyakorlatkatalógus- és élelmiszer-összetételi adatok integrálásával támogatja az elemzéseket és az adatvezérelt következtetéseket.
 
 > **Aktuális állapot:** a forrásbetöltés, az M3 adattárház és a publikált batchre szűrt SQL-riportnézetek elérhetők. A futtatási sorrendet, a riportok szerződését és az elfogadási teszteket az [adattárház útmutatója](docs/warehouse.md) tartalmazza.
@@ -54,24 +51,23 @@ A GitHub-szinkronizációhoz továbbá:
 - megfelelő jogosultságú, `gh auth login` paranccsal beállított hitelesítés;
 - a projekttábla kezeléséhez `project` jogosultság.
 
-A demóhoz Docker Compose v2 szükséges. A Weka-elfogadási teszt Java 21-et és Mavent használ. A helyi beállítást és a konténerverziókat a [futtatási környezet ADR-je](docs/adr/001-toolchain-and-platform.md) és az [üzemeltetési útmutató](docs/operations.md) rögzíti.
+A Docker Desktop, a PDI/Java és a Weka pontos, rögzített verzióját az FP-004 verzi a működő toolchain ellenőrzése után.
 
 ## Helyi demó
 
 A PostgreSQL, MongoDB és Grafana indításához, a migrációkhoz és a fixture betöltéséhez futtasd a `./fitpulse demo` parancsot. A paramétereket, az ütemezést és a helyreállítást a [J90 üzemeltetési útmutató](docs/operations.md) írja le.
-
-A Grafana kezdőlapja a vezetői áttekintés. A FitPulse mappában mind a hét riport automatikusan megjelenik. A mérőszámok, szűrők és részlethivatkozások szerződését a [dashboard-útmutató](docs/dashboards.md) tartalmazza.
 
 Publikált batch Weka-kiértékeléséhez a `./fitpulse ml`, a kimenet visszatöltéséhez a `pdi/jobs/J11_ml.kjb` használható. A futtatási lépéseket, a jellemzőszótárt és a riportnézeteket az [ML-útmutató](docs/ml.md) tartalmazza.
 
 ## Ellenőrzés
 
 ```bash
-./fitpulse test
-docker compose config --quiet
+python3 scripts/validate.py
+python3 -m unittest discover -s scripts/tests -v
+bash -n scripts/*.sh scripts/github/*.sh
 ```
 
-Az offline GitHub Actions ellenőrzi a migrációkat, a szintetikus forrásoktól a Grafana-riportokig tartó feldolgozást, a Weka-visszatöltést és a helyreállítást. A helyi reprodukció parancsai az [üzemeltetési útmutatóban](docs/operations.md) találhatók. A külön [USDA smoke workflow](https://github.com/imtaki/FitPulse_BI/actions/workflows/live-source.yml) kézzel indítható az alapértelmezett ágon beállított API-kulccsal.
+A validáció nem igényel adatbázist, Kaggle-hitelesítést vagy élelmiszer-API-kulcsot.
 
 ## GitHub-beállítás
 

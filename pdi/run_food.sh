@@ -54,20 +54,12 @@ J04)
       false)
         : "${USDA_API_KEY:?Set USDA_API_KEY for live requests}"
         # curl reads the key from stdin so it is absent from the command line.
-        status="$(printf '%s' "$USDA_API_KEY" | curl --disable --silent --get \
+        status="$(printf '%s' "$USDA_API_KEY" | curl --silent --show-error --get \
           --connect-timeout 10 --max-time 30 --retry 3 --retry-max-time 95 \
           --data-urlencode 'api_key@-' --data-urlencode "query=$FITPULSE_FOOD_CATEGORY" \
           --data-urlencode "pageNumber=$page" --data-urlencode 'pageSize=50' \
           --output "$FITPULSE_FOOD_BODY" --write-out '%{http_code}' \
-          https://api.nal.usda.gov/fdc/v1/foods/search 2>/dev/null)" || {
-          curl_status=$?
-          if [[ "$curl_status" == 23 ]]; then
-            echo 'USDA: could not write the response. Check free disk space and the temporary directory.' >&2
-          else
-            echo "USDA: request failed (curl exit $curl_status). Check network connectivity and retry." >&2
-          fi
-          exit 1
-        }
+          https://api.nal.usda.gov/fdc/v1/foods/search)"
         ;;
       *) echo "USE_FIXTURES must be true or false" >&2; exit 2 ;;
     esac

@@ -1,10 +1,5 @@
 # FitPulse BI – műszaki és munkafázis-átadás
 
-## M6 Grafana-riportok átadása
-
-- Az FP-060–FP-067 hét dashboardja verziózott provisioninggel és közös navigációval érhető el. Az [M6 dashboard-útmutató](docs/dashboards.md) rögzíti a mutatók szemcsézettségét, az időkezelést és a részlethivatkozásokat.
-- A szintetikus SQL- és Grafana-ellenőrzések, valamint a képernyőképek az [M6 elfogadási jegyzőkönyvben](docs/evidence/FP-060-067.md) szerepelnek.
-
 ## M5 Weka-kiértékelés átadása
 
 - Az FP-050–FP-054 exportja, Weka-kiértékelése, anomáliavizsgálata és J11 visszatöltése elkészült. A [futtatási és értékelési szerződés](docs/ml.md) a partíciókat, a modellválasztást és a riportnézeteket is leírja.

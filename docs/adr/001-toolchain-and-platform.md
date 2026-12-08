@@ -10,9 +10,9 @@ A FitPulse BI rendszer macOS `arm64` (Apple Silicon, macOS 26.3.1) környezetben
 
 | Komponens | Választott verzió | Architektúra / futtatás | Megjegyzés |
 | --- | --- | --- | --- |
-| PostgreSQL | 16.15 Alpine, Compose-digest | Natív `linux/arm64` Docker | Stage, raw, dwh, etl sémák |
-| MongoDB | 7.0.48, Compose-digest | Natív `linux/arm64` Docker | Nyers API JSON és lineage |
-| Grafana | 11.3.0, Compose-digest | Natív `linux/arm64` Docker | Read-only dashboardok |
+| PostgreSQL | `postgres:16-alpine` | Natív `linux/arm64` Docker | Stage, raw, dwh, etl sémák |
+| MongoDB | `mongo:7.0` | Natív `linux/arm64` Docker | Nyers API JSON és lineage |
+| Grafana | `grafana/grafana:11.3.0` | Natív `linux/arm64` Docker | Read-only dashboardok |
 | Java (JDK) | Temurin / OpenJDK 11 (LTS) | `arm64` (vagy `x64` Rosetta 2 alatt PDI-hez) | PDI 9.x Java 11-et igényel |
 | Pentaho Data Integration (PDI) | 9.4.0.0-343 (CE) | Lokális / konténer (`linux/amd64` vagy Rosetta 2) | Kitchen/Pan CLI; nagy bináris nem kerül a repóba |
 | Weka | 3.8.6 | Natív `arm64` Java 11+ | CLI és GUI elemzéshez |
@@ -23,4 +23,4 @@ A FitPulse BI rendszer macOS `arm64` (Apple Silicon, macOS 26.3.1) környezetben
 - **Helyi állapot (2026-12-03):** `docker` elérhető (`/usr/local/bin/docker`), azonban a `java` stubon kívül aktív Java Runtime, `kitchen.sh`, `pan.sh` és `weka` még nincs telepítve a gépen.
 
 ## Frissítési eljárás
-- Konténerfrissítéskor módosítsd a `compose.yaml` tagjét és digestjét, PostgreSQL esetén az Integration workflow szolgáltatásimage-ét is. A demó és a CI azonos architektúrafüggetlen digestet használ.
+- Konténerverziók frissítése kizárólag a `compose.yaml` (FP-010) explicit tag-módosításával történik; `latest` tag használata tilos.

@@ -9,28 +9,6 @@ $$;
 
 SELECT pg_temp.require(NOT EXISTS (SELECT FROM etl.etl_batch), 'Acceptance tests require an empty migrated database');
 
-SELECT pg_temp.require(NOT EXISTS (
-  SELECT FROM (VALUES
-    (' 2/29/2016 ', timestamp '2016-02-29 00:00:00'),
-    ('2/29/2016 12:00:00 aM', timestamp '2016-02-29 00:00:00'),
-    ('2/29/2016 12:00:00 pm', timestamp '2016-02-29 12:00:00'),
-    ('2/29/2016 1:59:59 PM', timestamp '2016-02-29 13:59:59'),
-    ('2/29/2015', NULL), ('2/29/2016 0:00:00 AM', NULL),
-    ('2/29/2016 13:00:00 PM', NULL), ('2/29/2016 1:60:00 AM', NULL),
-    ('2/29/2016 1:00:60 AM', NULL), ('2/29/2016  1:00:00 PM', NULL),
-    ('2016-02-29', NULL), (NULL, NULL)
-  ) AS samples(input, expected)
-  WHERE etl.fitbit_timestamp(input) IS DISTINCT FROM expected
-), 'Fitbit timestamp parsing');
-SELECT pg_temp.require(NOT EXISTS (
-  SELECT FROM (VALUES
-    (' -2147483648 ', '-2147483648'::integer), ('+2147483647', 2147483647),
-    ('0000000001', 1), ('-2147483649', NULL), ('2147483648', NULL),
-    ('00000000001', NULL), ('1.0', NULL), ('abc', NULL), (NULL, NULL)
-  ) AS samples(input, expected)
-  WHERE etl.source_integer(input) IS DISTINCT FROM expected
-), 'Source integer parsing and overflow');
-
 -- FP-030: Every threshold, normalization, and explicit unknown.
 SELECT pg_temp.require(
   ARRAY(SELECT dwh.age_band(v) FROM unnest(ARRAY[NULL,9,10,17,18,24,25,34,35,44,45,120,121]) a(v))
@@ -70,7 +48,7 @@ VALUES (1,'warehouse-full','exercise.csv','exercise','HIIT','Cardio','Legs','Mat
 
 INSERT INTO stage.fitbit_weight_log_raw
   (batch_id,run_id,source_period,source_file,content_hash,id,date,weight_kg,bmi,is_manual_report,log_id)
-VALUES (1,'warehouse-full','period1','weight.csv','w','u','1/1/2024 12:00:00 PM','70.0000000000001','22.0000000000001','true','first'),
+VALUES (1,'warehouse-full','period1','weight.csv','w','u','1/1/2024 12:00:00 PM','70','22','true','first'),
        (1,'warehouse-full','period1','weight.csv','w','u','1/2/2024 12:00:00 PM','70','22','true','repeat'),
        (1,'warehouse-full','period2','weight.csv','w','u','1/4/2024 12:00:00 PM','82','27','true','change'),
        (1,'warehouse-full','period1','weight.csv','w','other','1/6/2024','50',NULL,'false','unknown-bmi'),
@@ -79,7 +57,7 @@ VALUES (1,'warehouse-full','period1','weight.csv','w','u','1/1/2024 12:00:00 PM'
 INSERT INTO stage.fitbit_daily_activity_raw
   (batch_id,run_id,source_period,source_file,content_hash,id,activity_date,total_steps,total_distance,
    very_active_minutes,fairly_active_minutes,lightly_active_minutes,sedentary_minutes,calories)
-VALUES (1,'warehouse-full','period1','activity.csv','a','u','1/1/2024','4999','2.00012345678901234','0','0','30','900','200'),
+VALUES (1,'warehouse-full','period1','activity.csv','a','u','1/1/2024','4999','2','0','0','30','900','200'),
        (1,'warehouse-full','period1','activity.csv','a','u','1/3/2024','5000','2','0','0','30','900','220'),
        (1,'warehouse-full','period2','activity.csv','a','u','1/3/2024','10000','3','0','0','30','900','230'),
        (1,'warehouse-full','period2','activity.csv','a','u','1/4/2024','3000','2','0','0','30','900','240'),

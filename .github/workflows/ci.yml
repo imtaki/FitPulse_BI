@@ -15,12 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate shell syntax, manifest, dashboard JSON and unit tests
-        run: ./fitpulse test
-      - name: Validate Compose and exclude private runtime files
-        run: |
-          docker compose config --quiet
-          if [[ -n "$(git ls-files -ci --exclude-standard)" ]]; then
-            echo 'Tracked files match the repository exclusions for private or generated files.'
-            exit 1
-          fi
+      - name: Validate repository metadata
+        run: python3 scripts/validate.py
+      - name: Run manifest validation tests
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Validate shell script syntax
+        run: find scripts -name '*.sh' -type f -print0 | xargs -0 -n1 bash -n

@@ -35,14 +35,14 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | Edzettségiosztályozás osztálytudatos értékeléssel | FP-052 | Valós Weka-kimenet és konfúziós mátrix | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
 | Workout/pulzus anomáliajelzés | FP-053 | Szabály-/modellverzió, okkód és fixture-eredmények | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
 | Modellek és anomáliák visszatöltése | FP-054 | J11, stabil kulcsok és reload-egyeztetés | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
-| Közös Grafana UX és automatikus provisioning | FP-060 | `grafana/provisioning/`, változó- és jogosultságtesztek | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
-| Vezetői KPI-dashboard | FP-061 | Dashboard JSON és KPI-egyeztetés | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
-| Edzésteljesítmény-riport | FP-062 | Szűrők, rendezés, drill-down és SQL-egyeztetés | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
-| Aktivitás–alvás riport | FP-063 | Grain- és hiányzóalvástesztek, dashboard JSON | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
-| Testösszetétel és SCD2 riport | FP-064 | Történeti profil- és határeset-bizonyíték | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
-| Nutriciós és független aktivitási riport | FP-065 | Látható korlátozás és nutrient-coverage ellenőrzés | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
-| Modell- és anomáliariport | FP-066 | Split- és metrikaegyeztetés, drill-down | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
-| ETL-monitorozás és minőségi drill-down | FP-067 | Sikeres/hibás run, severity és published-batch panelek | [Grafana és SQL fixture-ellenőrzés](../docs/evidence/FP-060-067.md) |
+| Közös Grafana UX és automatikus provisioning | FP-060 | `grafana/provisioning/`, változó- és jogosultságtesztek | Tervezett |
+| Vezetői KPI-dashboard | FP-061 | Dashboard JSON és KPI-egyeztetés | Tervezett |
+| Edzésteljesítmény-riport | FP-062 | Szűrők, rendezés, drill-down és SQL-egyeztetés | Tervezett |
+| Aktivitás–alvás riport | FP-063 | Grain- és hiányzóalvástesztek, dashboard JSON | Tervezett |
+| Testösszetétel és SCD2 riport | FP-064 | Történeti profil- és határeset-bizonyíték | Tervezett |
+| Nutriciós és független aktivitási riport | FP-065 | Látható korlátozás és nutrient-coverage ellenőrzés | Tervezett |
+| Modell- és anomáliariport | FP-066 | Split- és metrikaegyeztetés, drill-down | Tervezett |
+| ETL-monitorozás és minőségi drill-down | FP-067 | Sikeres/hibás run, severity és published-batch panelek | Tervezett |
 | Offline end-to-end CI | FP-070 | `.github/workflows/`, negatív és ismételt futtatási bizonyíték | Tervezett |
 | Reprodukálhatóság, biztonság, recovery és teljesítmény | FP-071 | Hardening checklist és recovery-bizonyíték | Tervezett |
 | Legfeljebb ötoldalas leadandó | FP-072 | `docs/final/`, oldalszám-ellenőrzés | Tervezett |
