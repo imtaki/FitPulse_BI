@@ -89,11 +89,12 @@ A helyi telepítéshez futtasd a `./fitpulse demo` parancsot. A parancsok részl
 | Specifikáció hivatkozása és ellenőrzőösszege | Kész |
 | 47 issue magyar kanonikus törzse | Kész |
 | GitHub-publikáció | 47 issue szinkronizálva és hozzárendelve; projekttábla-jogosultság hiányzik |
-| Adatcsatorna és adattárház | Tervezett |
-| Grafana-dashboardok | Tervezett |
-| Weka-értékelés | [Szintetikus tesztmetrikák és J11-egyeztetés](docs/evidence/FP-050-054.md) |
-| Ötoldalas végleges dokumentum | Tervezett, FP-072 |
-| Élő demó | Tervezett, FP-073 |
+| Adatcsatorna és adattárház | Fixture-elfogadás dokumentálva; élő forrásellenőrzés nyitott |
+| Grafana-dashboardok | Műveleti dashboard elérhető az elfogadási futásban; üzleti dashboardok tervezettek |
+| Weka-értékelés | [Szintetikus tesztmetrikák és J11-egyeztetés](docs/evidence/FP-050-054.md); élő adaton nem mérve |
+| Ötoldalas végleges dokumentum | Elkészült, 5 oldal; [oldalszám-ellenőrzés](docs/final/page-count.txt) |
+| Videóbemutató | [Forgatókönyv elkészült](docs/final/FP-073-video-demo.md); videófelvétel még nincs, személyes bemutató nem szükséges |
+| Végleges release-audit | [Eredmények és blokkolók](docs/evidence/FP-073-074.md); kiadásra még nem elfogadott |
 
 <!-- fitpulse:management:start -->
 ## Issue-állapot
