@@ -45,5 +45,6 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | ETL-monitorozás és minőségi drill-down | FP-067 | Sikeres/hibás run, severity és published-batch panelek | Tervezett |
 | Offline end-to-end CI | FP-070 | `.github/workflows/`, negatív és ismételt futtatási bizonyíték | Tervezett |
 | Reprodukálhatóság, biztonság, recovery és teljesítmény | FP-071 | Hardening checklist és recovery-bizonyíték | Tervezett |
-| Legfeljebb ötoldalas leadandó | FP-072 | `docs/final/`, oldalszám-ellenőrzés | Tervezett |
-| Élő demó és végleges audit | FP-073, FP-074 | Időzített checklist, traceability- és release-audit | Tervezett |
+| Legfeljebb ötoldalas leadandó | FP-072 | `docs/final/fitpulse-submission.md`, `docs/final/fitpulse-submission.pdf`, `docs/final/page-count.txt` | Kész, 5 oldal; csak szintetikus eredmények |
+| Rögzített videóbemutató (személyes alkalom nélkül) | FP-073 | `docs/final/FP-073-video-demo.md` | Forgatókönyv kész; felvétel UI-engedély és futó Docker nélkül blokkolt |
+| Végleges specifikáció- és release-audit | FP-074 | `docs/evidence/FP-073-074.md` | Audit rögzítve; kiadási elfogadás blokkolt a felsorolt hiányok miatt |

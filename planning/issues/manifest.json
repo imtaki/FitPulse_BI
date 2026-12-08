@@ -1191,7 +1191,7 @@
     },
     {
       "id": "FP-073",
-      "title": "FP-073 - Script and rehearse the live demonstration",
+      "title": "FP-073 - Record the video demonstration",
       "body": "bodies/FP-073.md",
       "category": "test",
       "labels": [
@@ -1207,12 +1207,12 @@
         "FP-072"
       ],
       "acceptance_summary": [
-        "A full rehearsal completes within the agreed presentation time without unexplained manual fixes.",
+        "A recorded video walkthrough completes within the agreed presentation time without unexplained manual fixes.",
         "Every explicit specification feature is shown or its evidence location is identified.",
-        "Failure/recovery steps have been rehearsed and credentials are never displayed.",
+        "Failure/recovery steps are shown in the video and credentials are never displayed.",
         "Final conclusions match dashboard and model evidence."
       ],
-      "evidence_requirements": "Attach timed demo checklist, selected screenshots, and recovery notes. Record any last-minute blocker in MANAGEMENT.md."
+      "evidence_requirements": "Attach the final video file, timed video script, and recovery notes. No in-person presentation is required. Record any last-minute blocker in MANAGEMENT.md."
     },
     {
       "id": "FP-074",
