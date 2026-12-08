@@ -39,6 +39,8 @@ ml/output/
 
 # Runtime, evidence scratch, and build artifacts
 logs/
+*.dump
+*.archive
 tmp/
 build/
 dist/

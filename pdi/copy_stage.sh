@@ -9,12 +9,18 @@ for i in "${!stage_tables[@]}"; do
     period_column=",source_period"
     period_value=",:'period'"
   fi
+  source_file="${stage_files[i]}"
+  line_ending=$'\n'
+  # PostgreSQL expects the COPY terminator to match the CSV's line endings.
+  if [[ "$(head -n 1 "$source_file")" == *$'\r' ]]; then
+    line_ending=$'\r\n'
+  fi
   {
     printf 'BEGIN;\nCREATE TEMP TABLE input AS SELECT %s FROM stage.%s WITH NO DATA;\n' "$columns" "$table"
     printf '%s\n' '\copy input FROM STDIN WITH (FORMAT csv, HEADER true)'
-    cat "${stage_files[i]}"
-    if [[ "$(tail -c 1 "${stage_files[i]}"; printf x)" != $'\nx' ]]; then printf '\n'; fi
-    printf '%s\n' '\.'
+    cat "$source_file"
+    if [[ "$(tail -c 1 "$source_file"; printf x)" != $'\nx' ]]; then printf '%s' "$line_ending"; fi
+    printf '%s%s' '\.' "$line_ending"
     cat <<SQL
 DELETE FROM stage.$table WHERE batch_id = :batch ${period_column:+AND source_period = :'period'};
 INSERT INTO stage.$table (batch_id,run_id,source_file,content_hash$period_column,$columns)

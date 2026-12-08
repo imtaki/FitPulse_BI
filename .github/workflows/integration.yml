@@ -2,19 +2,8 @@ name: Integration
 
 on:
   workflow_dispatch:
+  push:
   pull_request:
-    paths:
-      - "fitpulse"
-      - "grafana/**"
-      - "scripts/operations.sh"
-      - "sql/**"
-      - "compose.yaml"
-      - "pdi/**"
-      - "ml/**"
-      - "mongo/**"
-      - "scripts/tests/**"
-      - "data/samples/**"
-      - ".github/workflows/integration.yml"
 
 permissions:
   contents: read
@@ -22,9 +11,10 @@ permissions:
 jobs:
   postgres:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     services:
       postgres:
-        image: postgres:16
+        image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
         env:
           POSTGRES_DB: fitpulse
           POSTGRES_USER: fitpulse
@@ -70,7 +60,7 @@ jobs:
           for migration in sql/migrations/*.sql; do
             psql -v ON_ERROR_STOP=1 -f "$migration"
           done
-          mvn -B -f ml/pom.xml dependency:copy-dependencies -DoutputDirectory="$RUNNER_TEMP/fitpulse-weka"
+          mvn -B -f ml/pom.xml org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies -DoutputDirectory="$RUNNER_TEMP/fitpulse-weka"
           export WEKA_CLASSPATH="$RUNNER_TEMP/fitpulse-weka/*"
           python3 -m unittest discover -s scripts/tests -p test_ml.py -v
       - uses: actions/setup-node@v4
@@ -84,17 +74,41 @@ jobs:
 
   operations:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GRAFANA_ADMIN_PASSWORD: grafana_fixture_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify the cold demo, reconciliation and publication failure paths
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Weka and its runtime libraries
+        run: mvn -B -f ml/pom.xml org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy-dependencies -DoutputDirectory="$RUNNER_TEMP/fitpulse-weka"
+      - name: Verify the offline fixture pipeline, publish gate, reload and recovery
         env:
           FITPULSE_DB_BACKEND: compose
           FITPULSE_TEST_OPERATIONS: "1"
           FITPULSE_TEST_EVIDENCE: "1"
-        run: python3 -m unittest discover -s scripts/tests -p test_operations.py -v
-      - name: Collect service logs on failure
-        if: failure()
-        run: docker compose logs --tail=100
+        run: |
+          set -o pipefail
+          export WEKA_CLASSPATH="$RUNNER_TEMP/fitpulse-weka/*"
+          python3 -m unittest discover -s scripts/tests -p test_operations.py -v | tee "$RUNNER_TEMP/fixture-summary"
+          cat "$RUNNER_TEMP/fixture-summary" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify provisioned BI dashboards through Grafana
+        env:
+          FITPULSE_TEST_GRAFANA_URL: http://127.0.0.1:3000
+        run: python3 -m unittest discover -s scripts/tests -p test_grafana.py -v
+      - name: Verify that an invalid fixture fails the pipeline
+        run: |
+          fixtures="$(mktemp -d)"
+          cp data/samples/food_api_malformed.json "$fixtures/food_api_page1.json"
+          if FOOD_FIXTURE_DIR="$fixtures" ./fitpulse etl > "$RUNNER_TEMP/invalid-fixture" 2>&1; then
+            echo 'The pipeline accepted an invalid fixture.'
+            exit 1
+          fi
+          grep -q 'Food response failed validation on page 1 (HTTP 200)' "$RUNNER_TEMP/invalid-fixture"
+          echo 'Malformed food fixture made the pipeline exit unsuccessfully at J04.' >> "$GITHUB_STEP_SUMMARY"

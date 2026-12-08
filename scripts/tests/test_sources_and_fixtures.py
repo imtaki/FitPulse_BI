@@ -39,6 +39,37 @@ class SourcesAndFixturesTests(unittest.TestCase):
         ignored = subprocess.run(["git", "check-ignore", "data/raw/source.csv"], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(ignored.returncode, 0, ignored.stdout + ignored.stderr)
 
+    def test_managed_copy_matches_source_line_endings(self):
+        script = """
+          stage_tables=(example)
+          stage_files=("$1")
+          stage_hashes=(hash)
+          stage_period=period1
+          batch=1
+          run_id=run
+          mock_psql() {
+            if [[ "$*" == *pg_attribute* ]]; then
+              printf value
+            else
+              cat
+            fi
+          }
+          record_stage() { :; }
+          psql_run=(mock_psql)
+          source pdi/copy_stage.sh
+        """
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "input.csv"
+            for ending in (b"\n", b"\r\n"):
+                for final_newline in (False, True):
+                    with self.subTest(ending=ending, final_newline=final_newline):
+                        data = b"value" + ending + b"example"
+                        source.write_bytes(data + (ending if final_newline else b""))
+                        result = subprocess.run(
+                            ["bash", "-e", "-c", script, "--", str(source)], cwd=ROOT, capture_output=True, check=True
+                        )
+                        self.assertIn(data + ending + b"\\." + ending + b"DELETE", result.stdout)
+
     def test_acquired_source_manifest_records_hash_and_header(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / "gym.csv"

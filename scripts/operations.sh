@@ -28,6 +28,7 @@ if [[ $# -gt 1 ]]; then echo "Usage: ./fitpulse demo [--fixture|--full]" >&2; ex
 
 started=$SECONDS
 "$root/fitpulse" up
+printf 'Services healthy in %ss\n' "$((SECONDS - started))"
 export FITPULSE_DB_BACKEND=compose
 for migration in "$root"/sql/migrations/*.sql; do
   printf 'Applying %s\n' "${migration##*/}"
@@ -43,7 +44,9 @@ WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname='fitpulse_grafana') \gexec
 ALTER ROLE fitpulse_grafana PASSWORD :'grafana_password';
 GRANT fitpulse_reporting TO fitpulse_grafana;
 SQL
+etl_started=$SECONDS
 "$root/fitpulse" etl --mode "$mode" --trigger demo
+printf 'J90 %s completed in %ss\n' "$mode" "$((SECONDS - etl_started))"
 "$root/pdi/psql.sh" -X -v ON_ERROR_STOP=1 <<'SQL'
 SET ROLE fitpulse_grafana;
 SELECT * FROM reporting.kpi;
@@ -52,8 +55,11 @@ SQL
 "${compose[@]}" exec -T grafana sh -c '
   authorization="$(printf "%s:%s" "$GF_SECURITY_ADMIN_USER" "$GF_SECURITY_ADMIN_PASSWORD" | base64 | tr -d "\n")"
   wget -q -O /dev/null --header="Authorization: Basic $authorization" \
+    http://localhost:3000/api/dashboards/uid/fitpulse-overview &&
+  wget -q -O /dev/null --header="Authorization: Basic $authorization" \
     http://localhost:3000/api/dashboards/uid/fitpulse-operations &&
   wget -q -O /dev/null --header="Authorization: Basic $authorization" \
     http://localhost:3000/api/datasources/uid/fitpulse-postgres/health
 '
-printf 'Demo ready in %ss. Open http://localhost:3000/d/fitpulse-operations\n' "$((SECONDS - started))"
+grafana_address="$("${compose[@]}" port grafana 3000)"
+printf 'Demo ready in %ss. Open http://%s/d/fitpulse-overview\n' "$((SECONDS - started))" "$grafana_address"
