@@ -6,6 +6,7 @@ UPDATE etl.etl_batch SET started_at = now() - interval '30 seconds', finished_at
 SELECT etl.check_batch(3);
 INSERT INTO etl.etl_watermark VALUES ('fixture','period1','hash-1',now(),1);
 INSERT INTO etl.api_audit (batch_id,source_name,request_hash,http_status,page_number)
+VALUES (3,'usda','failed-query',500,2);
 
 -- Same-period matched controls, alongside the fixture's unmatched and cross-period observations.
 INSERT INTO dwh.fact_daily_sleep
