@@ -51,9 +51,11 @@ SELECT 1 / count(*) FROM reporting.published_batch;
 SQL
 "${compose[@]}" exec -T grafana sh -c '
   authorization="$(printf "%s:%s" "$GF_SECURITY_ADMIN_USER" "$GF_SECURITY_ADMIN_PASSWORD" | base64 | tr -d "\n")"
-  wget -q -O /dev/null --header="Authorization: Basic $authorization" \
-    http://localhost:3000/api/dashboards/uid/fitpulse-operations &&
+  for dashboard in overview workouts activity body nutrition models operations; do
+    wget -q -O /dev/null --header="Authorization: Basic $authorization" \
+      "http://localhost:3000/api/dashboards/uid/fitpulse-$dashboard" || exit 1
+  done
   wget -q -O /dev/null --header="Authorization: Basic $authorization" \
     http://localhost:3000/api/datasources/uid/fitpulse-postgres/health
 '
-printf 'Demo ready in %ss. Open http://localhost:3000/d/fitpulse-operations\n' "$((SECONDS - started))"
+printf 'Demo ready in %ss. Open http://localhost:%s/d/fitpulse-overview\n' "$((SECONDS - started))" "${GRAFANA_PORT:-3000}"

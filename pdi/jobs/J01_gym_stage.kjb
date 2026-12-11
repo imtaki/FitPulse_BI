@@ -31,6 +31,7 @@
       <start>Y</start>
       <xloc>80</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
     </entry>
     <entry>
       <name>T01_gym_stage</name>
@@ -38,12 +39,16 @@
       <filename>${Internal.Job.Filename.Directory}/../transformations/T01_gym_stage.ktr</filename>
       <xloc>260</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <wait_until_finished>Y</wait_until_finished>
     </entry>
     <entry>
       <name>Success</name>
       <type>SUCCESS</type>
       <xloc>440</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
     </entry>
   </entries>
   <hops>

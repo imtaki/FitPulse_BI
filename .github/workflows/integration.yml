@@ -89,6 +89,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Pentaho Kitchen 9.4
+        run: |
+          release=pdi-ce-9.4.0.0-343
+          curl --fail --location --retry 3 "https://github.com/ambientelivre/legacy-pentaho-ce/releases/download/$release/$release.zip" -o "$RUNNER_TEMP/pdi.zip"
+          echo "e6804fae1a9aa66b92e781e9b2e835d72d56a6adc53dc03e429a847991a334e8  $RUNNER_TEMP/pdi.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/pdi.zip" -d "$RUNNER_TEMP/pdi"
+          chmod +x "$RUNNER_TEMP/pdi/data-integration/"*.sh
+          echo "PDI_HOME=$RUNNER_TEMP/pdi/data-integration" >> "$GITHUB_ENV"
       - name: Verify the cold demo, reconciliation and publication failure paths
         env:
           FITPULSE_DB_BACKEND: compose

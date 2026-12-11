@@ -51,9 +51,11 @@ A GitHub-szinkronizációhoz továbbá:
 - megfelelő jogosultságú, `gh auth login` paranccsal beállított hitelesítés;
 - a projekttábla kezeléséhez `project` jogosultság.
 
-A Docker Desktop, a PDI/Java és a Weka pontos, rögzített verzióját az FP-004 verzi a működő toolchain ellenőrzése után.
+A felvételi környezet a Pentaho Data Integration 9.4.0.0-343, a Java 21 és a Weka 3.8.6 verzióval fut.
 
 ## Helyi demó
+
+A [felvételi forgatókönyv](docs/final/FP-073-video-demo.md) tartalmazza az élő dashboardokat, a két környezet kiválasztását és a magyar narrációt.
 
 A PostgreSQL, MongoDB és Grafana indításához, a migrációkhoz és a fixture betöltéséhez futtasd a `./fitpulse demo` parancsot. A paramétereket, az ütemezést és a helyreállítást a [J90 üzemeltetési útmutató](docs/operations.md) írja le.
 

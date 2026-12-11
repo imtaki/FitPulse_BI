@@ -63,6 +63,7 @@
       <start>Y</start>
       <xloc>80</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
     </entry>
     <entry>
       <name>T02_fitbit_daily_activity</name>
@@ -70,6 +71,9 @@
       <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_daily_activity.ktr</filename>
       <xloc>260</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <wait_until_finished>Y</wait_until_finished>
     </entry>
     <entry>
       <name>T02_fitbit_sleep_day</name>
@@ -77,6 +81,9 @@
       <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_sleep_day.ktr</filename>
       <xloc>260</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <wait_until_finished>Y</wait_until_finished>
     </entry>
     <entry>
       <name>T02_fitbit_heartrate</name>
@@ -84,6 +91,9 @@
       <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_heartrate.ktr</filename>
       <xloc>260</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <wait_until_finished>Y</wait_until_finished>
     </entry>
     <entry>
       <name>T02_fitbit_weight_log</name>
@@ -91,12 +101,16 @@
       <filename>${Internal.Job.Filename.Directory}/../transformations/T02_fitbit_weight_log.ktr</filename>
       <xloc>260</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <wait_until_finished>Y</wait_until_finished>
     </entry>
     <entry>
       <name>Success</name>
       <type>SUCCESS</type>
       <xloc>480</xloc>
       <yloc>100</yloc>
+      <draw>Y</draw>
     </entry>
   </entries>
   <hops>

@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J90_master</name>
+  <description>Kitchen control flow for source checkpoints, warehouse transaction and publication</description>
+  <parameters />
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <xloc>100</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <start>Y</start>
+    </entry>
+    <entry>
+      <name>Create or resume batch</name>
+      <type>TRANS</type>
+      <xloc>260</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T90_begin.ktr</filename>
+      <wait_until_finished>Y</wait_until_finished>
+      <clear_rows>Y</clear_rows>
+    </entry>
+    <entry>
+      <name>Plan source phases</name>
+      <type>TRANS</type>
+      <xloc>590</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T90_sources.ktr</filename>
+      <wait_until_finished>Y</wait_until_finished>
+      <clear_rows>Y</clear_rows>
+    </entry>
+    <entry>
+      <name>Batch identity</name>
+      <type>WRITE_TO_LOG</type>
+      <xloc>425</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <logmessage>J90 run=${FITPULSE_RUN_ID} batch=${BATCH_ID}</logmessage>
+      <loglevel>Basic</loglevel>
+    </entry>
+    <entry>
+      <name>Stage sources</name>
+      <type>JOB</type>
+      <xloc>760</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/J90_source.kjb</filename>
+      <params_from_previous>Y</params_from_previous>
+      <exec_per_row>Y</exec_per_row>
+      <wait_until_finished>Y</wait_until_finished>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>PHASE</name>
+          <stream_name>phase</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>SOURCE_JOB</name>
+          <stream_name>script</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>PERIOD</name>
+          <stream_name>period</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>PENDING</name>
+          <stream_name>pending</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>SOURCE_FILE</name>
+          <stream_name>source_file</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>SOURCE_SHA256</name>
+          <stream_name>source_sha256</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_DAILY_ACTIVITY_FILE</name>
+          <stream_name>fitbit_daily_activity_file</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_DAILY_ACTIVITY_SHA256</name>
+          <stream_name>fitbit_daily_activity_sha256</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_SLEEP_DAY_FILE</name>
+          <stream_name>fitbit_sleep_day_file</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_SLEEP_DAY_SHA256</name>
+          <stream_name>fitbit_sleep_day_sha256</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_HEARTRATE_FILE</name>
+          <stream_name>fitbit_heartrate_file</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_HEARTRATE_SHA256</name>
+          <stream_name>fitbit_heartrate_sha256</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_WEIGHT_LOG_FILE</name>
+          <stream_name>fitbit_weight_log_file</stream_name>
+          <value />
+        </parameter>
+        <parameter>
+          <name>FITBIT_WEIGHT_LOG_SHA256</name>
+          <stream_name>fitbit_weight_log_sha256</stream_name>
+          <value />
+        </parameter>
+      </parameters>
+    </entry>
+    <entry>
+      <name>J06–J12 Warehouse and quality gate</name>
+      <type>SQL</type>
+      <xloc>925</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <connection>fitpulse_pg</connection>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <sendOneStatement>T</sendOneStatement>
+      <sqlfromfile>T</sqlfromfile>
+      <sqlfilename>${J90_WAREHOUSE_SQL}</sqlfilename>
+    </entry>
+    <entry>
+      <name>Record interrupted master</name>
+      <type>SQL</type>
+      <xloc>760</xloc>
+      <yloc>300</yloc>
+      <draw>Y</draw>
+      <connection>fitpulse_pg</connection>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <sendOneStatement>T</sendOneStatement>
+      <sqlfromfile>F</sqlfromfile>
+      <sql>WITH updated AS (
+UPDATE etl.etl_batch SET status='failed',finished_at=clock_timestamp()
+WHERE batch_id='${BATCH_ID}'::bigint AND status='running' RETURNING batch_id
+)
+INSERT INTO etl.etl_log (batch_id,job_name,level,message)
+SELECT batch_id,'J90','ERROR','Child job failed. See Kitchen log.' FROM updated;</sql>
+    </entry>
+    <entry>
+      <name>Require successful batch</name>
+      <type>SQL</type>
+      <xloc>1100</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <connection>fitpulse_pg</connection>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <sendOneStatement>T</sendOneStatement>
+      <sqlfromfile>F</sqlfromfile>
+      <sql>DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM etl.etl_batch WHERE batch_id='${BATCH_ID}'::bigint AND status='succeeded') THEN
+    RAISE EXCEPTION 'J12 blocked publication for batch %', '${BATCH_ID}';
+  END IF;
+END
+$$;</sql>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+      <xloc>1275</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </entry>
+    <entry>
+      <name>Fail</name>
+      <type>ABORT</type>
+      <xloc>955</xloc>
+      <yloc>300</yloc>
+      <draw>Y</draw>
+      <message>J90 failed. Check the Kitchen log.</message>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Create or resume batch</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Create or resume batch</from>
+      <to>Batch identity</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Batch identity</from>
+      <to>Plan source phases</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Plan source phases</from>
+      <to>Stage sources</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Stage sources</from>
+      <to>J06–J12 Warehouse and quality gate</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>J06–J12 Warehouse and quality gate</from>
+      <to>Require successful batch</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Require successful batch</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Plan source phases</from>
+      <to>Record interrupted master</to>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Stage sources</from>
+      <to>Record interrupted master</to>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>J06–J12 Warehouse and quality gate</from>
+      <to>Record interrupted master</to>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Record interrupted master</from>
+      <to>Fail</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+  </hops>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
+</job>

@@ -1,5 +1,9 @@
 apiVersion: 1
 providers:
   - name: FitPulse
+    folder: FitPulse
+    folderUid: fitpulse-bi
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
     options:
       path: /etc/fitpulse/dashboards

@@ -76,12 +76,11 @@ case "$cmd" in
     if [[ "${1:-}" == *.kjb ]]; then
       exec "$ROOT_DIR/pdi/run_kitchen.sh" "$@"
     fi
-    require_cmd python3
     if [[ "${FITPULSE_DB_BACKEND:-compose}" == compose ]]; then
       require_compose_prereqs
     fi
     export FITPULSE_DB_BACKEND="${FITPULSE_DB_BACKEND:-compose}"
-    exec python3 "$ROOT_DIR/pdi/run_master.py" "$@"
+    exec "$ROOT_DIR/pdi/run_master.sh" "$@"
     ;;
   demo|cron)
     exec "$ROOT_DIR/scripts/operations.sh" "$cmd" "$@"

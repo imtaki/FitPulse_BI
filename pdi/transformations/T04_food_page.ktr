@@ -1,0 +1,325 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>T04_food_page</name>
+    <description>Fetch one USDA page and upsert the original response into MongoDB</description>
+  </info>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
+  <order>
+    <hop>
+      <from>Request metadata</from>
+      <to>Inputs at runtime</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Inputs at runtime</from>
+      <to>Use fixture</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Use fixture</from>
+      <to>Read fixture JSON</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Use fixture</from>
+      <to>Request USDA JSON</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Read fixture JSON</from>
+      <to>Fixture HTTP status</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Fixture HTTP status</from>
+      <to>Save original MongoDB document</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Request USDA JSON</from>
+      <to>Save original MongoDB document</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Request metadata</name>
+    <type>TableInput</type>
+    <copies>1</copies>
+    <connection>fitpulse_pg</connection>
+    <variables_active>Y</variables_active>
+    <sql>WITH p AS (
+  SELECT '${BATCH_ID}'::bigint AS batch_id, '${J04_PAGE}'::integer AS page,
+    '${FOOD_CATEGORY}'::text AS category, '${USE_FIXTURES}'::text AS fixtures
+), h AS (
+  SELECT *,encode(sha256(convert_to(concat('[',batch_id,',',to_json(fixtures),',',to_json(category),',',page,']'),'UTF8')),'hex') AS request_hash
+  FROM p
+)
+SELECT request_hash AS "_id",batch_id,request_hash,page,category,
+  'usda_fdc'::text AS source,'${RUN_ID}'::text AS run_id,
+  current_timestamp AS fetched_at,fixtures,
+  'https://api.nal.usda.gov/fdc/v1/foods/search?pageSize=50&amp;pageNumber='||page AS endpoint
+FROM h</sql>
+    <GUI>
+      <xloc>90</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Inputs at runtime</name>
+    <type>GetVariable</type>
+    <copies>1</copies>
+    <GUI>
+      <xloc>290</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <fields>
+      <field>
+        <name>fixture_path</name>
+        <variable>${FOOD_FIXTURE_DIR}/food_api_page${J04_PAGE}.json</variable>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>api_key</name>
+        <variable>${USDA_API_KEY}</variable>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Use fixture</name>
+    <type>FilterRows</type>
+    <copies>1</copies>
+    <send_true_to>Read fixture JSON</send_true_to>
+    <send_false_to>Request USDA JSON</send_false_to>
+    <GUI>
+      <xloc>495</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>fixtures</leftvalue>
+        <function>=</function>
+        <value>
+          <name>constant</name>
+          <type>String</type>
+          <text>true</text>
+          <length>-1</length>
+          <precision>-1</precision>
+          <isnull>N</isnull>
+        </value>
+      </condition>
+    </compare>
+  </step>
+  <step>
+    <name>Read fixture JSON</name>
+    <type>LoadFileInput</type>
+    <copies>1</copies>
+    <encoding>UTF-8</encoding>
+    <IsInFields>Y</IsInFields>
+    <DynamicFilenameField>fixture_path</DynamicFilenameField>
+    <IsIgnoreEmptyFile>N</IsIgnoreEmptyFile>
+    <addresultfile>N</addresultfile>
+    <rownum>N</rownum>
+    <include>N</include>
+    <limit>0</limit>
+    <GUI>
+      <xloc>710</xloc>
+      <yloc>70</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <fields>
+      <field>
+        <name>response_json</name>
+        <element_type>content</element_type>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Fixture HTTP status</name>
+    <type>Constant</type>
+    <copies>1</copies>
+    <GUI>
+      <xloc>900</xloc>
+      <yloc>70</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <fields>
+      <field>
+        <name>http_status</name>
+        <type>Integer</type>
+        <format />
+        <currency />
+        <decimal />
+        <group />
+        <nullif>200</nullif>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+  </step>
+  <step>
+    <name>Request USDA JSON</name>
+    <type>HTTP</type>
+    <copies>1</copies>
+    <urlInField>Y</urlInField>
+    <urlField>endpoint</urlField>
+    <encoding>UTF-8</encoding>
+    <connectionTimeout>10000</connectionTimeout>
+    <socketTimeout>30000</socketTimeout>
+    <closeIdleConnectionsTime>30000</closeIdleConnectionsTime>
+    <GUI>
+      <xloc>710</xloc>
+      <yloc>255</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <lookup>
+      <arg>
+        <name>category</name>
+        <parameter>query</parameter>
+      </arg>
+      <header>
+        <name>api_key</name>
+        <parameter>X-Api-Key</parameter>
+      </header>
+    </lookup>
+    <result>
+      <name>response_json</name>
+      <code>http_status</code>
+    </result>
+  </step>
+  <step>
+    <name>Save original MongoDB document</name>
+    <type>MongoDbOutput</type>
+    <copies>1</copies>
+    <use_connection_string>N</use_connection_string>
+    <use_legacy_options>Y</use_legacy_options>
+    <mongo_host>${MONGO_HOST}</mongo_host>
+    <mongo_port>${MONGO_PORT}</mongo_port>
+    <mongo_auth_database>admin</mongo_auth_database>
+    <mongo_user>${MONGO_INITDB_ROOT_USERNAME}</mongo_user>
+    <mongo_password>${MONGO_INITDB_ROOT_PASSWORD}</mongo_password>
+    <mongo_db>${MONGO_DB}</mongo_db>
+    <mongo_collection>raw_food_responses</mongo_collection>
+    <batch_insert_size>1</batch_insert_size>
+    <connect_timeout>10000</connect_timeout>
+    <socket_timeout>30000</socket_timeout>
+    <truncate>N</truncate>
+    <update>Y</update>
+    <upsert>Y</upsert>
+    <modifier_update>N</modifier_update>
+    <multi>N</multi>
+    <write_retries>2</write_retries>
+    <write_retry_delay>1</write_retry_delay>
+    <GUI>
+      <xloc>1120</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <mongo_fields>
+      <mongo_field>
+        <incoming_field_name>_id</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>Y</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>batch_id</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>request_hash</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>page</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>http_status</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>category</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>response_json</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>fetched_at</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>source</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+      <mongo_field>
+        <incoming_field_name>run_id</incoming_field_name>
+        <mongo_doc_path />
+        <use_incoming_field_name_as_mongo_field_name>Y</use_incoming_field_name_as_mongo_field_name>
+        <update_match_field>N</update_match_field>
+        <json_field>N</json_field>
+        <allow_null>Y</allow_null>
+      </mongo_field>
+    </mongo_fields>
+  </step>
+</transformation>

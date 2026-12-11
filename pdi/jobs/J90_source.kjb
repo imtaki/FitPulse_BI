@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<job>
+  <name>J90_source</name>
+  <description>Stage one source phase or resume from its checkpoint</description>
+  <parameters>
+    <parameter>
+      <name>PHASE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>PERIOD</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>SOURCE_JOB</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>PENDING</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>SOURCE_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>SOURCE_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_DAILY_ACTIVITY_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_DAILY_ACTIVITY_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_SLEEP_DAY_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_SLEEP_DAY_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_HEARTRATE_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_HEARTRATE_SHA256</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_WEIGHT_LOG_FILE</name>
+      <default_value />
+    </parameter>
+    <parameter>
+      <name>FITBIT_WEIGHT_LOG_SHA256</name>
+      <default_value />
+    </parameter>
+  </parameters>
+  <entries>
+    <entry>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <xloc>100</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+      <start>Y</start>
+    </entry>
+    <entry>
+      <name>Pending source</name>
+      <type>SIMPLE_EVAL</type>
+      <xloc>245</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+      <valuetype>variable</valuetype>
+      <variablename>PENDING</variablename>
+      <fieldtype>string</fieldtype>
+      <comparevalue>true</comparevalue>
+      <successcondition>equal</successcondition>
+    </entry>
+    <entry>
+      <name>Checkpoint already complete</name>
+      <type>WRITE_TO_LOG</type>
+      <xloc>430</xloc>
+      <yloc>290</yloc>
+      <draw>Y</draw>
+      <logmessage>${PHASE} batch=${BATCH_ID} resumed from checkpoint</logmessage>
+      <loglevel>Basic</loglevel>
+    </entry>
+    <entry>
+      <name>Prepare stage tables</name>
+      <type>SQL</type>
+      <xloc>430</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+      <connection>fitpulse_pg</connection>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <sendOneStatement>T</sendOneStatement>
+      <sqlfromfile>F</sqlfromfile>
+      <sql>SELECT etl.master_source('${BATCH_ID}'::bigint, '${PHASE}', '${PERIOD}', convert_from(decode('${J90_SOURCE_MANIFEST_HEX}','hex'),'UTF8')::jsonb, false);</sql>
+    </entry>
+    <entry>
+      <name>Load with PDI</name>
+      <type>JOB</type>
+      <xloc>615</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/${SOURCE_JOB}.kjb</filename>
+      <wait_until_finished>Y</wait_until_finished>
+      <parameters>
+        <pass_all_parameters>N</pass_all_parameters>
+        <parameter>
+          <name>BATCH_ID</name>
+          <stream_name />
+          <value>${BATCH_ID}</value>
+        </parameter>
+        <parameter>
+          <name>RUN_ID</name>
+          <stream_name />
+          <value>${FITPULSE_RUN_ID}</value>
+        </parameter>
+        <parameter>
+          <name>SOURCE_PERIOD</name>
+          <stream_name />
+          <value>${PERIOD}</value>
+        </parameter>
+        <parameter>
+          <name>USE_FIXTURES</name>
+          <stream_name />
+          <value>${J90_FIXTURES}</value>
+        </parameter>
+        <parameter>
+          <name>FOOD_CATEGORY</name>
+          <stream_name />
+          <value>${J90_FOOD_CATEGORY}</value>
+        </parameter>
+        <parameter>
+          <name>API_MAX_PAGES</name>
+          <stream_name />
+          <value>${J90_API_MAX_PAGES}</value>
+        </parameter>
+        <parameter>
+          <name>SOURCE_FILE</name>
+          <stream_name />
+          <value>${SOURCE_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>SOURCE_SHA256</name>
+          <stream_name />
+          <value>${SOURCE_SHA256}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_DAILY_ACTIVITY_FILE</name>
+          <stream_name />
+          <value>${FITBIT_DAILY_ACTIVITY_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_DAILY_ACTIVITY_SHA256</name>
+          <stream_name />
+          <value>${FITBIT_DAILY_ACTIVITY_SHA256}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_SLEEP_DAY_FILE</name>
+          <stream_name />
+          <value>${FITBIT_SLEEP_DAY_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_SLEEP_DAY_SHA256</name>
+          <stream_name />
+          <value>${FITBIT_SLEEP_DAY_SHA256}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_HEARTRATE_FILE</name>
+          <stream_name />
+          <value>${FITBIT_HEARTRATE_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_HEARTRATE_SHA256</name>
+          <stream_name />
+          <value>${FITBIT_HEARTRATE_SHA256}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_WEIGHT_LOG_FILE</name>
+          <stream_name />
+          <value>${FITBIT_WEIGHT_LOG_FILE}</value>
+        </parameter>
+        <parameter>
+          <name>FITBIT_WEIGHT_LOG_SHA256</name>
+          <stream_name />
+          <value>${FITBIT_WEIGHT_LOG_SHA256}</value>
+        </parameter>
+      </parameters>
+    </entry>
+    <entry>
+      <name>Reconcile and checkpoint</name>
+      <type>SQL</type>
+      <xloc>805</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+      <connection>fitpulse_pg</connection>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <sendOneStatement>T</sendOneStatement>
+      <sqlfromfile>F</sqlfromfile>
+      <sql>SELECT etl.master_source('${BATCH_ID}'::bigint, '${PHASE}', '${PERIOD}', convert_from(decode('${J90_SOURCE_MANIFEST_HEX}','hex'),'UTF8')::jsonb, true);</sql>
+    </entry>
+    <entry>
+      <name>Success</name>
+      <type>SUCCESS</type>
+      <xloc>990</xloc>
+      <yloc>150</yloc>
+      <draw>Y</draw>
+    </entry>
+  </entries>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Pending source</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Pending source</from>
+      <to>Prepare stage tables</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Prepare stage tables</from>
+      <to>Load with PDI</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Load with PDI</from>
+      <to>Reconcile and checkpoint</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Reconcile and checkpoint</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Checkpoint already complete</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Pending source</from>
+      <to>Checkpoint already complete</to>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
+</job>

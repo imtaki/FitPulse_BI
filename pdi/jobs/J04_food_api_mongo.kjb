@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <job>
   <name>J04_food_api_mongo</name>
-  <description>FP-024: bounded, fixture-capable USDA search with retries and Mongo audit</description>
+  <description>Bounded native HTTP and MongoDB ingestion with audited pagination</description>
   <parameters>
     <parameter>
       <name>BATCH_ID</name>
@@ -28,46 +28,169 @@
     <entry>
       <name>Start</name>
       <type>SPECIAL</type>
-      <start>Y</start>
       <xloc>80</xloc>
-      <yloc>100</yloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <start>Y</start>
     </entry>
     <entry>
-      <name>Page Loop</name>
-      <type>SHELL</type>
-      <filename>${Internal.Job.Filename.Directory}/../run_food.sh</filename>
-      <xloc>280</xloc>
-      <yloc>100</yloc>
-      <insertScript>N</insertScript>
-      <arguments>
-        <argument0>J04</argument0>
-        <argument1>${BATCH_ID}</argument1>
-        <argument2>${USE_FIXTURES}</argument2>
-        <argument3>${FOOD_CATEGORY}</argument3>
-        <argument4>${API_MAX_PAGES}</argument4>
-      </arguments>
+      <name>Initialize API audit</name>
+      <type>SQL</type>
+      <xloc>245</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <connection>fitpulse_pg</connection>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <sendOneStatement>T</sendOneStatement>
+      <sqlfromfile>F</sqlfromfile>
+      <sql>DELETE FROM etl.api_audit WHERE batch_id='${BATCH_ID}'::bigint AND source_name='usda';
+DELETE FROM etl.food_response_documents WHERE batch_id='${BATCH_ID}'::bigint;</sql>
+    </entry>
+    <entry>
+      <name>Clear previous page attempt</name>
+      <type>SQL</type>
+      <xloc>570</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <connection>fitpulse_pg</connection>
+      <useVariableSubstitution>T</useVariableSubstitution>
+      <sendOneStatement>T</sendOneStatement>
+      <sqlfromfile>F</sqlfromfile>
+      <sql>DELETE FROM etl.food_response_attempt WHERE batch_id='${BATCH_ID}'::bigint AND page_number='${J04_PAGE}'::int;</sql>
+    </entry>
+    <entry>
+      <name>Select page one</name>
+      <type>TRANS</type>
+      <xloc>410</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T04_first_page.ktr</filename>
+      <wait_until_finished>Y</wait_until_finished>
+    </entry>
+    <entry>
+      <name>Fetch and save original page</name>
+      <type>TRANS</type>
+      <xloc>735</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T04_food_page.ktr</filename>
+      <wait_until_finished>Y</wait_until_finished>
+    </entry>
+    <entry>
+      <name>Read back from MongoDB</name>
+      <type>TRANS</type>
+      <xloc>900</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T04_mirror_page.ktr</filename>
+      <wait_until_finished>Y</wait_until_finished>
+    </entry>
+    <entry>
+      <name>Validate and select next page</name>
+      <type>TRANS</type>
+      <xloc>1065</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <specification_method>filename</specification_method>
+      <filename>${Internal.Job.Filename.Directory}/../transformations/T04_next_page.ktr</filename>
+      <wait_until_finished>Y</wait_until_finished>
+    </entry>
+    <entry>
+      <name>More pages or retry</name>
+      <type>SIMPLE_EVAL</type>
+      <xloc>1230</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+      <valuetype>variable</valuetype>
+      <variablename>J04_MORE</variablename>
+      <fieldtype>string</fieldtype>
+      <comparevalue>true</comparevalue>
+      <successcondition>equal</successcondition>
     </entry>
     <entry>
       <name>Success</name>
       <type>SUCCESS</type>
-      <xloc>500</xloc>
-      <yloc>100</yloc>
+      <xloc>1395</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
     </entry>
   </entries>
   <hops>
     <hop>
       <from>Start</from>
-      <to>Page Loop</to>
+      <to>Initialize API audit</to>
       <enabled>Y</enabled>
       <evaluation>Y</evaluation>
       <unconditional>Y</unconditional>
     </hop>
     <hop>
-      <from>Page Loop</from>
-      <to>Success</to>
+      <from>Initialize API audit</from>
+      <to>Select page one</to>
       <enabled>Y</enabled>
       <evaluation>Y</evaluation>
       <unconditional>N</unconditional>
     </hop>
+    <hop>
+      <from>Select page one</from>
+      <to>Clear previous page attempt</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Clear previous page attempt</from>
+      <to>Fetch and save original page</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Fetch and save original page</from>
+      <to>Read back from MongoDB</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Read back from MongoDB</from>
+      <to>Validate and select next page</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Validate and select next page</from>
+      <to>More pages or retry</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>More pages or retry</from>
+      <to>Clear previous page attempt</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>More pages or retry</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>N</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
   </hops>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
 </job>

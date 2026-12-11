@@ -33,7 +33,7 @@ $$;
 
 CREATE OR REPLACE FUNCTION etl.source_number(value text) RETURNS numeric
 LANGUAGE sql IMMUTABLE STRICT AS $$
-  SELECT CASE WHEN trim(value) ~ '^[+-]?[0-9]{1,12}([.][0-9]{1,12})?$'
+  SELECT CASE WHEN trim(value) ~ '^[+-]?[0-9]{1,12}([.][0-9]{1,17})?$'
               THEN trim(value)::numeric END
 $$;
 

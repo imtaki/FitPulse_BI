@@ -27,10 +27,11 @@ class EtlContractsTests(unittest.TestCase):
    self.assertEqual(entry.findtext('sendOneStatement'), 'T')
    self.assertIsNotNone(root.find('./parameters/parameter[name="BATCH_ID"]'))
    self.assertTrue((ROOT / f'sql/etl/{job}.sql').is_file())
- def test_food_jobs_use_shared_capture_and_load_entrypoint(self):
-  for job in ('J04_food_api_mongo', 'J05_mongo_to_raw_nutrition'):
+ def test_master_uses_native_food_capture_and_warehouse_jobs(self):
+  for job in ('J90_master','J90_source','J04_food_api_mongo','J05_mongo_to_raw_nutrition'):
    root = ET.parse(ROOT / f'pdi/jobs/{job}.kjb').getroot()
-   shell = root.find("./entries/entry[type='SHELL']")
-   self.assertIsNotNone(shell)
-   self.assertTrue(shell.findtext('filename').endswith('/run_food.sh'))
+   self.assertIsNone(root.find("./entries/entry[type='SHELL']"))
+  steps = {step.findtext('type') for path in (ROOT/'pdi/transformations').glob('T04*.ktr')
+           for step in ET.parse(path).findall('.//step')}
+  self.assertTrue({'HTTP','MongoDbOutput','MongoDbInput'} <= steps)
   self.assertIn('FROM etl.food_response_documents', (ROOT / 'sql/etl/J05_food_to_raw.sql').read_text())
