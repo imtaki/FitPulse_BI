@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>T04_first_page</name>
+    <description>Update job pagination state</description>
+  </info>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
+  <order>
+    <hop>
+      <from>Page state</from>
+      <to>Set pagination state</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Page state</name>
+    <type>TableInput</type>
+    <copies>1</copies>
+    <connection>fitpulse_pg</connection>
+    <variables_active>Y</variables_active>
+    <sql>SELECT '1'::text AS "J04_PAGE", '1'::text AS "J04_ATTEMPT" </sql>
+    <GUI>
+      <xloc>110</xloc>
+      <yloc>135</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Set pagination state</name>
+    <type>SetVariable</type>
+    <copies>1</copies>
+    <GUI>
+      <xloc>360</xloc>
+      <yloc>135</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <fields>
+      <field>
+        <field_name>J04_PAGE</field_name>
+        <variable_name>J04_PAGE</variable_name>
+        <variable_type>PARENT_JOB</variable_type>
+      </field>
+      <field>
+        <field_name>J04_ATTEMPT</field_name>
+        <variable_name>J04_ATTEMPT</variable_name>
+        <variable_type>PARENT_JOB</variable_type>
+      </field>
+    </fields>
+  </step>
+</transformation>

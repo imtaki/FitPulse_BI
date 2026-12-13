@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transformation>
+  <info>
+    <name>T90_sources</name>
+  </info>
+  <connection>
+    <name>fitpulse_pg</name>
+    <server>${POSTGRES_HOST}</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>${POSTGRES_DB}</database>
+    <port>${POSTGRES_PORT}</port>
+    <username>${POSTGRES_USER}</username>
+    <password>${POSTGRES_PASSWORD}</password>
+  </connection>
+  <order>
+    <hop>
+      <from>Query</from>
+      <to>Output</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <step>
+    <name>Query</name>
+    <type>TableInput</type>
+    <connection>fitpulse_pg</connection>
+    <sql>WITH sources AS (SELECT * FROM jsonb_to_recordset(convert_from(decode('${J90_SOURCE_MANIFEST_HEX}','hex'),'UTF8')::jsonb) AS f(phase text, source text, path text, hash text))
+SELECT phase, script, period, (NOT EXISTS (
+    SELECT FROM etl.etl_log
+    WHERE batch_id='${BATCH_ID}'::bigint AND transformation_name=replace(phase,'_','/') AND message='Completed'
+  ))::text AS pending,
+  (SELECT path FROM sources WHERE sources.phase=route.phase AND source IN ('gym_workout_raw','exercise_catalog_raw')) AS source_file, (SELECT hash FROM sources WHERE sources.phase=route.phase AND source IN ('gym_workout_raw','exercise_catalog_raw')) AS source_sha256, (SELECT path FROM sources WHERE sources.phase=route.phase AND source='fitbit_daily_activity_raw') AS fitbit_daily_activity_file, (SELECT hash FROM sources WHERE sources.phase=route.phase AND source='fitbit_daily_activity_raw') AS fitbit_daily_activity_sha256, (SELECT path FROM sources WHERE sources.phase=route.phase AND source='fitbit_sleep_day_raw') AS fitbit_sleep_day_file, (SELECT hash FROM sources WHERE sources.phase=route.phase AND source='fitbit_sleep_day_raw') AS fitbit_sleep_day_sha256, (SELECT path FROM sources WHERE sources.phase=route.phase AND source='fitbit_heartrate_raw') AS fitbit_heartrate_file, (SELECT hash FROM sources WHERE sources.phase=route.phase AND source='fitbit_heartrate_raw') AS fitbit_heartrate_sha256, (SELECT path FROM sources WHERE sources.phase=route.phase AND source='fitbit_weight_log_raw') AS fitbit_weight_log_file, (SELECT hash FROM sources WHERE sources.phase=route.phase AND source='fitbit_weight_log_raw') AS fitbit_weight_log_sha256
+FROM (VALUES
+  (1,'J01','J01_gym_stage',''),
+  (2,'J02_period1','J02_fitbit_stage','period1'),
+  (3,'J02_period2','J02_fitbit_stage','period2'),
+  (4,'J03','J03_exercise_stage',''),
+  (5,'J04','J04_food_api_mongo',''),
+  (6,'J05','J05_mongo_to_raw_nutrition','')
+) AS route(position,phase,script,period)
+ORDER BY position</sql>
+    <variables_active>Y</variables_active>
+    <copies>1</copies>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Output</name>
+    <type>RowsToResult</type>
+    <copies>1</copies>
+    <GUI>
+      <xloc>330</xloc>
+      <yloc>100</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+</transformation>

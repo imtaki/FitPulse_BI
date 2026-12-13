@@ -1,7 +1,6 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: fitpulse-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-fitpulse}
@@ -9,7 +8,7 @@ services:
       FITPULSE_GRAFANA_DB_PASSWORD: ${FITPULSE_GRAFANA_DB_PASSWORD:-fitpulse-local-reporting}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-for-local-use}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - fitpulse_pgdata:/var/lib/postgresql/data
     networks:
@@ -23,13 +22,12 @@ services:
 
   mongodb:
     image: mongo:7.0
-    container_name: fitpulse-mongodb
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-fitpulse}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-change-me-for-local-use}
     ports:
-      - "127.0.0.1:27017:27017"
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
     volumes:
       - fitpulse_mongodata:/data/db
       - ./mongo:/fitpulse-mongo:ro
@@ -44,7 +42,6 @@ services:
 
   grafana:
     image: grafana/grafana:11.3.0
-    container_name: fitpulse-grafana
     restart: unless-stopped
     depends_on:
       postgres:
@@ -54,8 +51,9 @@ services:
       FITPULSE_GRAFANA_DB_PASSWORD: ${FITPULSE_GRAFANA_DB_PASSWORD:-fitpulse-local-reporting}
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-for-local-use}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/fitpulse/dashboards/overview.json
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
     volumes:
       - fitpulse_grafanadata:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning:ro

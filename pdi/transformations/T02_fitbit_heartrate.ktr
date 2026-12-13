@@ -13,6 +13,12 @@
     <username>${POSTGRES_USER}</username>
     <password>${POSTGRES_PASSWORD}</password>
     <access>Native</access>
+    <attributes>
+      <attribute>
+        <code>EXTRA_OPTION_POSTGRESQL.reWriteBatchedInserts</code>
+        <attribute>true</attribute>
+      </attribute>
+    </attributes>
   </connection>
   <order>
     <hop>
@@ -25,88 +31,110 @@
       <to>Stage Output</to>
       <enabled>Y</enabled>
     </hop>
+    <hop>
+      <from>CSV Input</from>
+      <to>Count source records</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Count source records</from>
+      <to>Count lineage</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Count lineage</from>
+      <to>Record source count</to>
+      <enabled>Y</enabled>
+    </hop>
   </order>
   <step>
     <name>CSV Input</name>
     <type>CsvInput</type>
     <filename>${FITBIT_HEARTRATE_FILE}</filename>
-    <delimiter>,</delimiter>
+    <separator>,</separator>
     <enclosure>"</enclosure>
     <header>Y</header>
-    <lazyConversion>Y</lazyConversion>
+    <lazy_conversion>N</lazy_conversion>
     <fields>
       <field>
         <name>Id</name>
         <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
       </field>
       <field>
         <name>Time</name>
         <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
       </field>
       <field>
         <name>Value</name>
         <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
       </field>
     </fields>
     <copies>1</copies>
+    <GUI>
+      <xloc>100</xloc>
+      <yloc>110</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <buffer_size>50000</buffer_size>
+    <encoding>UTF-8</encoding>
+    <newline_possible>Y</newline_possible>
+    <distribute>N</distribute>
   </step>
   <step>
     <name>Lineage</name>
-    <type>ModifiedJavaScriptValue</type>
-    <jsScripts>
-      <jsScript>
-        <jsScript_type>0</jsScript_type>
-        <jsScript_name>Lineage</jsScript_name>
-        <jsScript_script>var batch_id = parseInt(getVariable("BATCH_ID","0"),10);
-var run_id = getVariable("RUN_ID","");
-var content_hash = getVariable("FITBIT_HEARTRATE_SHA256","");
-var source_period = getVariable("SOURCE_PERIOD","");
-var source_file = getVariable("FITBIT_HEARTRATE_FILE", "");</jsScript_script>
-      </jsScript>
-    </jsScripts>
+    <type>GetVariable</type>
     <fields>
       <field>
         <name>batch_id</name>
         <type>Integer</type>
-        <replace>N</replace>
-        <rename>batch_id</rename>
         <length>-1</length>
         <precision>-1</precision>
+        <variable>${BATCH_ID}</variable>
       </field>
       <field>
         <name>run_id</name>
         <type>String</type>
-        <replace>N</replace>
-        <rename>run_id</rename>
         <length>-1</length>
         <precision>-1</precision>
+        <variable>${RUN_ID}</variable>
       </field>
       <field>
         <name>content_hash</name>
         <type>String</type>
-        <replace>N</replace>
-        <rename>content_hash</rename>
         <length>-1</length>
         <precision>-1</precision>
+        <variable>${FITBIT_HEARTRATE_SHA256}</variable>
       </field>
       <field>
         <name>source_period</name>
         <type>String</type>
-        <replace>N</replace>
-        <rename>source_period</rename>
         <length>-1</length>
         <precision>-1</precision>
+        <variable>${SOURCE_PERIOD}</variable>
       </field>
       <field>
         <name>source_file</name>
-        <rename>source_file</rename>
         <type>String</type>
         <length>-1</length>
         <precision>-1</precision>
-        <replace>N</replace>
+        <variable>${FITBIT_HEARTRATE_FILE}</variable>
       </field>
     </fields>
     <copies>1</copies>
+    <GUI>
+      <xloc>290</xloc>
+      <yloc>110</yloc>
+      <draw>Y</draw>
+    </GUI>
   </step>
   <step>
     <name>Stage Output</name>
@@ -150,5 +178,98 @@ var source_file = getVariable("FITBIT_HEARTRATE_FILE", "");</jsScript_script>
       </field>
     </fields>
     <copies>1</copies>
+    <GUI>
+      <xloc>480</xloc>
+      <yloc>110</yloc>
+      <draw>Y</draw>
+    </GUI>
+    <commit>10000</commit>
+    <use_batch>Y</use_batch>
+  </step>
+  <step>
+    <name>Count source records</name>
+    <type>GroupBy</type>
+    <copies>1</copies>
+    <all_rows>N</all_rows>
+    <give_back_row>Y</give_back_row>
+    <group />
+    <fields>
+      <field>
+        <aggregate>source_rows</aggregate>
+        <subject>Id</subject>
+        <type>COUNT_ALL</type>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>260</xloc>
+      <yloc>250</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Count lineage</name>
+    <type>GetVariable</type>
+    <copies>1</copies>
+    <fields>
+      <field>
+        <name>batch_id</name>
+        <variable>${BATCH_ID}</variable>
+        <type>Integer</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>source_period</name>
+        <variable>${SOURCE_PERIOD}</variable>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+      <field>
+        <name>source_name</name>
+        <variable>fitbit_heartrate_raw</variable>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>450</xloc>
+      <yloc>250</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Record source count</name>
+    <type>TableOutput</type>
+    <copies>1</copies>
+    <connection>fitpulse_pg</connection>
+    <schema>etl</schema>
+    <table>pdi_csv_count</table>
+    <commit>1</commit>
+    <specify_fields>Y</specify_fields>
+    <fields>
+      <field>
+        <column_name>batch_id</column_name>
+        <stream_name>batch_id</stream_name>
+      </field>
+      <field>
+        <column_name>source_period</column_name>
+        <stream_name>source_period</stream_name>
+      </field>
+      <field>
+        <column_name>source_name</column_name>
+        <stream_name>source_name</stream_name>
+      </field>
+      <field>
+        <column_name>source_rows</column_name>
+        <stream_name>source_rows</stream_name>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>640</xloc>
+      <yloc>250</yloc>
+      <draw>Y</draw>
+    </GUI>
   </step>
 </transformation>

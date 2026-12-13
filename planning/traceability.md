@@ -26,7 +26,7 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | Aktivitás, alvás, pulzus és súly tények | FP-034 | J10, Fitbit-ténytáblák és egyeztetés | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
 | Független nutriciós és aktivitási profilok | FP-035 | J10, `reporting.nutrient_profile`, `reporting.activity_profile` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
 | Indexelt, read-only riportszerződések | FP-036 | `sql/migrations/008_reporting.sql` | [Szintetikus SQL-ellenőrzés kész](../docs/evidence/FP-030-036.md) |
-| J90 mesterjob és kontrollált paraméterek | FP-040 | `pdi/run_master.py`, futtatási metaadatok és újraindítás | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
+| J90 mesterjob és kontrollált paraméterek | FP-040 | `pdi/jobs/J90_master.kjb`, futtatási metaadatok és újraindítás | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
 | Adatminőségi kapu és utolsó jó batch védelme | FP-041 | J12, `etl_log`, negatív publikációs teszt | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
 | Végigvezethető lineage, egyeztetés és idempotencia | FP-042 | J12 egyeztetés és `sql/quality/lineage.sql` | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
 | Cron és egyparancsos demó | FP-043 | `./fitpulse cron --dry-run` és `./fitpulse demo` | [Fixture-ellenőrzés](../docs/evidence/FP-040-043.md) |
@@ -35,14 +35,14 @@ Ez az M0 szintű mátrix a teljes szállítás fő követelményeit köti az iss
 | Edzettségiosztályozás osztálytudatos értékeléssel | FP-052 | Valós Weka-kimenet és konfúziós mátrix | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
 | Workout/pulzus anomáliajelzés | FP-053 | Szabály-/modellverzió, okkód és fixture-eredmények | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
 | Modellek és anomáliák visszatöltése | FP-054 | J11, stabil kulcsok és reload-egyeztetés | [Weka és PostgreSQL fixture-ellenőrzés](../docs/evidence/FP-050-054.md) |
-| Közös Grafana UX és automatikus provisioning | FP-060 | `grafana/provisioning/`, változó- és jogosultságtesztek | Tervezett |
-| Vezetői KPI-dashboard | FP-061 | Dashboard JSON és KPI-egyeztetés | Tervezett |
-| Edzésteljesítmény-riport | FP-062 | Szűrők, rendezés, drill-down és SQL-egyeztetés | Tervezett |
-| Aktivitás–alvás riport | FP-063 | Grain- és hiányzóalvástesztek, dashboard JSON | Tervezett |
-| Testösszetétel és SCD2 riport | FP-064 | Történeti profil- és határeset-bizonyíték | Tervezett |
-| Nutriciós és független aktivitási riport | FP-065 | Látható korlátozás és nutrient-coverage ellenőrzés | Tervezett |
-| Modell- és anomáliariport | FP-066 | Split- és metrikaegyeztetés, drill-down | Tervezett |
-| ETL-monitorozás és minőségi drill-down | FP-067 | Sikeres/hibás run, severity és published-batch panelek | Tervezett |
+| Közös Grafana UX és automatikus provisioning | FP-060 | `grafana/provisioning/`, változó- és jogosultságtesztek | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
+| Vezetői KPI-dashboard | FP-061 | Dashboard JSON és KPI-egyeztetés | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
+| Edzésteljesítmény-riport | FP-062 | Szűrők, rendezés, drill-down és SQL-egyeztetés | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
+| Aktivitás–alvás riport | FP-063 | Grain- és hiányzóalvástesztek, dashboard JSON | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
+| Testösszetétel és SCD2 riport | FP-064 | Történeti profil- és határeset-bizonyíték | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
+| Nutriciós és független aktivitási riport | FP-065 | Látható korlátozás és nutrient-coverage ellenőrzés | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
+| Modell- és anomáliariport | FP-066 | Split- és metrikaegyeztetés, drill-down | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
+| ETL-monitorozás és minőségi drill-down | FP-067 | Sikeres/hibás run, severity és published-batch panelek | [Riportok és elfogadási tesztek](../docs/dashboards.md) |
 | Offline end-to-end CI | FP-070 | `.github/workflows/`, negatív és ismételt futtatási bizonyíték | Tervezett |
 | Reprodukálhatóság, biztonság, recovery és teljesítmény | FP-071 | Hardening checklist és recovery-bizonyíték | Tervezett |
 | Legfeljebb ötoldalas leadandó | FP-072 | `docs/final/fitpulse-submission.md`, `docs/final/fitpulse-submission.pdf`, `docs/final/page-count.txt` | Kész, 5 oldal; csak szintetikus eredmények |
